@@ -1,0 +1,6 @@
+.vs/
+**/bin/
+**/obj/
+**/umbraco/Logs/
+**/umbraco/Data/
+**/umbraco/Temp/
