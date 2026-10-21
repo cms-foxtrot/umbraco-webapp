@@ -1,0 +1,270 @@
+﻿@using Umbraco.Cms.Web.Common.PublishedModels;
+@using Umbraco.Extensions;
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<ContentModels.HomePage>
+@using ContentModels = Umbraco.Cms.Web.Common.PublishedModels;
+
+@{
+    Layout = null;
+
+    var pageTitle = Model.Value<string>("pageTitle");
+    var heroDescription = Model.Value<string>("heroDescription");
+    var heroImage = Model.Value<Umbraco.Cms.Core.Models.MediaWithCrops>("heroImage");
+
+    if (string.IsNullOrWhiteSpace(pageTitle))
+    {
+        pageTitle = "Welcome to Explore Sweden";
+    }
+
+    if (string.IsNullOrWhiteSpace(heroDescription))
+    {
+        heroDescription = "Discover breathtaking nature, beautiful cities and unforgettable adventures.";
+    }
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <meta name="description" content="@heroDescription" />
+
+    <title>@pageTitle | Explore Sweden</title>
+
+    <link rel="stylesheet" href="/css/explore-sweden.css" />
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="site-header">
+        <nav class="navbar container" aria-label="Main navigation">
+
+            <a href="/" class="logo">
+                EXPLORE<span>SWEDEN.</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="#destinations">Destinations</a>
+                <a href="#experiences">Experiences</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </div>
+
+            <a href="#destinations" class="nav-button">
+                Start Exploring ↗
+            </a>
+
+        </nav>
+    </header>
+
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero">
+
+            @if (heroImage != null)
+            {
+                <img class="hero-image"
+                     src="@heroImage.MediaUrl()"
+                     alt="Beautiful scenery in Sweden" />
+            }
+
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content container">
+
+                <span class="eyebrow">
+                    DISCOVER SCANDINAVIA
+                </span>
+
+                <h1>@pageTitle</h1>
+
+                <p>@heroDescription</p>
+
+                <a href="#destinations" class="primary-button">
+                    Explore Destinations
+                    <span>↗</span>
+                </a>
+
+            </div>
+
+            <div class="hero-bottom container">
+                <span>SWEDEN • NORTHERN EUROPE</span>
+                <span>SCROLL TO EXPLORE ↓</span>
+            </div>
+
+        </section>
+
+
+        <!-- INTRODUCTION -->
+        <section class="intro container" id="about">
+
+            <span class="section-label">
+                WELCOME TO SWEDEN
+            </span>
+
+            <h2>
+                A country made for <em>discovery.</em>
+            </h2>
+
+            <p>
+                From colorful historic streets to peaceful forests,
+                crystal-clear lakes and the magical northern lights,
+                Sweden offers extraordinary experiences in every season.
+            </p>
+
+        </section>
+
+
+        <!-- DESTINATIONS -->
+        <section class="destinations container" id="destinations">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-label">
+                        PLACES TO EXPLORE
+                    </span>
+
+                    <h2>Popular destinations</h2>
+                </div>
+
+                <span class="section-note">
+                    Find your next adventure ↗
+                </span>
+
+            </div>
+
+
+            <div class="destination-grid">
+
+                <!-- STOCKHOLM -->
+                <article class="destination-card">
+
+                    <div class="card-image stockholm"></div>
+
+                    <div class="card-info">
+
+                        <span>01 / CITY</span>
+
+                        <h3>Stockholm</h3>
+
+                        <p>
+                            Discover Sweden's beautiful capital,
+                            historic streets, islands and modern
+                            Scandinavian lifestyle.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <!-- GOTHENBURG -->
+                <article class="destination-card">
+
+                    <div class="card-image gothenburg"></div>
+
+                    <div class="card-info">
+
+                        <span>02 / COAST</span>
+
+                        <h3>Gothenburg</h3>
+
+                        <p>
+                            Experience charming neighborhoods,
+                            fresh seafood and the stunning
+                            Swedish west coast.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <!-- LAPLAND -->
+                <article class="destination-card">
+
+                    <div class="card-image lapland"></div>
+
+                    <div class="card-info">
+
+                        <span>03 / NATURE</span>
+
+                        <h3>Swedish Lapland</h3>
+
+                        <p>
+                            Explore Arctic wilderness,
+                            breathtaking landscapes and
+                            unforgettable northern lights.
+                        </p>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- EXPERIENCES -->
+        <section class="experience-section" id="experiences">
+
+            <div class="container experience-content">
+
+                <span class="section-label">
+                    THE SWEDISH EXPERIENCE
+                </span>
+
+                <h2>
+                    Nature. Culture.<br />
+                    Adventure.
+                </h2>
+
+                <p>
+                    Experience the magic of Sweden.
+                    Discover peaceful forests, vibrant cities,
+                    spectacular coastlines and unique traditions.
+                </p>
+
+                <a href="#destinations" class="primary-button">
+                    Discover Sweden ↗
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer id="contact">
+
+        <div class="container footer-content">
+
+            <div>
+                <div class="footer-logo">
+                    EXPLORE SWEDEN.
+                </div>
+
+                <p>Your journey starts here.</p>
+            </div>
+
+            <div>
+                <p>Explore Sweden — CMS Project</p>
+
+                <p>
+                    © @DateTime.Now.Year Explore Sweden
+                </p>
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
