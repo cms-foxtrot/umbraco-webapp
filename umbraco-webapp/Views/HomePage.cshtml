@@ -7,8 +7,10 @@
     Layout = null;
 
     var pageTitle = Model.Value<string>("pageTitle");
-    var heroDescription = Model.Value<string>("heroDescription");
+    var heroDescription = Model.Value<string>("introduction");
     var heroImage = Model.Value<Umbraco.Cms.Core.Models.MediaWithCrops>("heroImage");
+    var cities = Model.Children<CityPage>()?.ToList() ?? new List<CityPage>();
+    var cityNames = cities.Select(city => city.Name).ToList();
 
     if (string.IsNullOrWhiteSpace(pageTitle))
     {
@@ -140,70 +142,86 @@
 
             <div class="destination-grid">
 
-                <!-- STOCKHOLM -->
-                <article class="destination-card">
+                @for (var i = 0; i < cities.Count; i++)
+                {
+                    var city = cities[i];
+                    var cityTitle = string.IsNullOrWhiteSpace(city.CityTitle) ? city.Name : city.CityTitle;
 
-                    <div class="card-image stockholm"></div>
+                    <article class="destination-card">
+                        <a href="@city.Url()">
 
-                    <div class="card-info">
+                            @if (city.CityImage != null)
+                            {
+                                <div class="card-image" style="background-image: url('@city.CityImage.MediaUrl()')"></div>
+                            }
+                            else
+                            {
+                                <div class="card-image @city.Name.ToLowerInvariant()"></div>
+                            }
 
-                        <span>01 / CITY</span>
+                            <div class="card-info">
 
-                        <h3>Stockholm</h3>
+                                <span>@((i + 1).ToString("00")) / CITY</span>
 
-                        <p>
-                            Discover Sweden's beautiful capital,
-                            historic streets, islands and modern
-                            Scandinavian lifestyle.
-                        </p>
+                                <h3>@cityTitle</h3>
 
-                    </div>
+                                <p>@city.CityDescription</p>
 
-                </article>
+                            </div>
 
-
-                <!-- GOTHENBURG -->
-                <article class="destination-card">
-
-                    <div class="card-image gothenburg"></div>
-
-                    <div class="card-info">
-
-                        <span>02 / COAST</span>
-
-                        <h3>Gothenburg</h3>
-
-                        <p>
-                            Experience charming neighborhoods,
-                            fresh seafood and the stunning
-                            Swedish west coast.
-                        </p>
-
-                    </div>
-
-                </article>
+                        </a>
+                    </article>
+                }
 
 
-                <!-- LAPLAND -->
-                <article class="destination-card">
+                @if (!cityNames.Contains("Gothenburg"))
+                {
+                    <!-- GOTHENBURG -->
+                    <article class="destination-card">
 
-                    <div class="card-image lapland"></div>
+                        <div class="card-image gothenburg"></div>
 
-                    <div class="card-info">
+                        <div class="card-info">
 
-                        <span>03 / NATURE</span>
+                            <span>02 / COAST</span>
 
-                        <h3>Swedish Lapland</h3>
+                            <h3>Gothenburg</h3>
 
-                        <p>
-                            Explore Arctic wilderness,
-                            breathtaking landscapes and
-                            unforgettable northern lights.
-                        </p>
+                            <p>
+                                Experience charming neighborhoods,
+                                fresh seafood and the stunning
+                                Swedish west coast.
+                            </p>
 
-                    </div>
+                        </div>
 
-                </article>
+                    </article>
+                }
+
+
+                @if (!cityNames.Contains("Swedish Lapland"))
+                {
+                    <!-- LAPLAND -->
+                    <article class="destination-card">
+
+                        <div class="card-image lapland"></div>
+
+                        <div class="card-info">
+
+                            <span>03 / NATURE</span>
+
+                            <h3>Swedish Lapland</h3>
+
+                            <p>
+                                Explore Arctic wilderness,
+                                breathtaking landscapes and
+                                unforgettable northern lights.
+                            </p>
+
+                        </div>
+
+                    </article>
+                }
 
             </div>
 
