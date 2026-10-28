@@ -1,0 +1,41 @@
+﻿
+@using Umbraco.Cms.Web.Common.PublishedModels
+@using Umbraco.Cms.Core.Models
+@using Umbraco.Extensions
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<AttractionPage>
+
+@{
+    Layout = null;
+    var title = Model.Value<string>("attractionTitle");
+    var description = Model.Value<string>("description");
+    var image = Model.Value<MediaWithCrops>("image");
+    var location = Model.Value<string>("location");
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@title | Explore Sweden</title>
+</head>
+<body>
+    <main>
+        <a href="/">← Back to Explore Sweden</a>
+
+        <h1>@title</h1>
+
+        @if (image != null)
+        {
+            <img src="@image.MediaUrl()"
+                 alt="@title"
+                 style="width:100%; max-height:450px; object-fit:cover;" />
+        }
+
+        <p>@description</p>
+
+        <h2>Location</h2>
+        <p>@location</p>
+    </main>
+</body>
+</html>

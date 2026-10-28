@@ -1,0 +1,43 @@
+﻿@using Umbraco.Cms.Web.Common.PublishedModels
+@using Umbraco.Cms.Core.Models
+@using Umbraco.Extensions
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<CityPage>
+
+@{
+    Layout = null;
+    var title = Model.Value<string>("cityTitle");
+    var description = Model.Value<string>("cityDescription");
+    var image = Model.Value<MediaWithCrops>("cityImage");
+    var highlights = Model.Value<string>("highlights");
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@title | Explore Sweden</title>
+</head>
+<body>
+    <main>
+        <a href="/">← Back to Explore Sweden</a>
+
+        <h1>@title</h1>
+
+        @if (image != null)
+        {
+            <img src="@image.MediaUrl()"
+                 alt="@title"
+                 style="width:100%; max-height:450px; object-fit:cover;" />
+        }
+
+        <p>@description</p>
+
+        @if (!string.IsNullOrWhiteSpace(highlights))
+        {
+            <h2>Highlights</h2>
+            <p style="white-space:pre-line">@highlights</p>
+        }
+    </main>
+</body>
+</html>
