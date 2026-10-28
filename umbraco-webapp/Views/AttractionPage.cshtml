@@ -1,15 +1,14 @@
-﻿
 @using Umbraco.Cms.Web.Common.PublishedModels
-@using Umbraco.Cms.Core.Models
 @using Umbraco.Extensions
 @inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<AttractionPage>
 
 @{
     Layout = null;
-    var title = Model.Value<string>("attractionTitle");
-    var description = Model.Value<string>("description");
-    var image = Model.Value<MediaWithCrops>("image");
-    var location = Model.Value<string>("location");
+
+    var title = string.IsNullOrWhiteSpace(Model.AttractionTitle) ? Model.Name : Model.AttractionTitle;
+    var home = Model.Root();
+    var city = Model.Parent<CityPage>();
+    var cityTitle = city == null ? null : string.IsNullOrWhiteSpace(city.CityTitle) ? city.Name : city.CityTitle;
 }
 
 <!DOCTYPE html>
@@ -17,25 +16,124 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <meta name="description" content="@Model.Description" />
+
     <title>@title | Explore Sweden</title>
+
+    <link rel="stylesheet" href="/css/explore-sweden.css" />
+    <link rel="stylesheet" href="/css/fox12-pages.css" />
 </head>
+
 <body>
+
+    <header class="site-header">
+        <nav class="navbar container" aria-label="Main navigation">
+
+            <a href="@home.Url()" class="logo">
+                EXPLORE<span>SWEDEN.</span>
+            </a>
+
+            @if (city != null)
+            {
+                <a href="@city.Url()" class="nav-button">
+                    ← Back to @cityTitle
+                </a>
+            }
+
+        </nav>
+    </header>
+
+
     <main>
-        <a href="/">← Back to Explore Sweden</a>
 
-        <h1>@title</h1>
+        <section class="page-hero">
 
-        @if (image != null)
-        {
-            <img src="@image.MediaUrl()"
-                 alt="@title"
-                 style="width:100%; max-height:450px; object-fit:cover;" />
-        }
+            @if (Model.Image != null)
+            {
+                <img class="page-hero-image" src="@Model.Image.MediaUrl()" alt="@title" />
+            }
 
-        <p>@description</p>
+            <div class="page-hero-overlay"></div>
 
-        <h2>Location</h2>
-        <p>@location</p>
+            <div class="page-hero-content container">
+
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <a href="@home.Url()">Home</a>
+                    <span>/</span>
+                    @if (city != null)
+                    {
+                        <a href="@city.Url()">@cityTitle</a>
+                        <span>/</span>
+                    }
+                    <span>@title</span>
+                </nav>
+
+                <span class="eyebrow">ATTRACTION</span>
+
+                <h1>@title</h1>
+
+            </div>
+
+        </section>
+
+
+        <section class="page-content container">
+
+            <div class="page-text">
+                <span class="section-label">ABOUT THE PLACE</span>
+                <p>@Model.Description</p>
+
+                @if (city != null)
+                {
+                    <a href="@city.Url()" class="primary-button">
+                        Explore more in @cityTitle
+                        <span>↗</span>
+                    </a>
+                }
+            </div>
+
+            <aside class="info-box">
+                <h2>Location</h2>
+
+                <p>@Model.Location</p>
+
+                @if (city != null)
+                {
+                    <p class="info-city">
+                        City: <a href="@city.Url()">@cityTitle</a>
+                    </p>
+                }
+            </aside>
+
+        </section>
+
     </main>
+
+
+    <footer>
+
+        <div class="container footer-content">
+
+            <div>
+                <div class="footer-logo">
+                    EXPLORE SWEDEN.
+                </div>
+
+                <p>Your journey starts here.</p>
+            </div>
+
+            <div>
+                <p>Explore Sweden — CMS Project</p>
+
+                <p>
+                    © @DateTime.Now.Year Explore Sweden
+                </p>
+            </div>
+
+        </div>
+
+    </footer>
+
 </body>
 </html>
