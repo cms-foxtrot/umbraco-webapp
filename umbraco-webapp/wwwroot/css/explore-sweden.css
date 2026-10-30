@@ -59,6 +59,13 @@ a {
     letter-spacing: -1px;
 }
 
+/* Taller hit area for touch screens without changing the look. */
+.logo,
+a.footer-logo {
+    display: inline-block;
+    padding: 8px 0;
+}
+
     .logo span {
         color: var(--green);
     }
@@ -347,7 +354,7 @@ a {
 }
 
     .card-info span {
-        font-size: 11px;
+        font-size: 12px;
         letter-spacing: 2px;
         color: var(--green);
     }
@@ -424,10 +431,12 @@ footer {
 }
 
 .footer-column li + li {
-    margin-top: 8px;
+    margin-top: 2px;
 }
 
 .footer-column a {
+    display: inline-block;
+    padding: 4px 0;
     font-size: 14px;
 }
 
@@ -518,8 +527,14 @@ footer {
         }
 
     .hero-bottom {
-        font-size: 9px;
+        font-size: 11px;
+        letter-spacing: 1.5px;
     }
+
+        /* "Scroll to explore" wraps badly on narrow phones and scrolling is obvious on touch screens. */
+        .hero-bottom span:last-child {
+            display: none;
+        }
 
     .intro {
         padding: 75px 0;
@@ -548,5 +563,13 @@ footer {
 
     .footer-nav {
         gap: 50px;
+    }
+
+    .footer-column li + li {
+        margin-top: 0;
+    }
+
+    .footer-column a {
+        padding: 10px 0;
     }
 }

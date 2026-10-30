@@ -45,6 +45,13 @@
     color: #d6e0da;
 }
 
+    /* Taller hit area for touch screens. */
+    .breadcrumb a {
+        display: inline-block;
+        padding: 6px 0;
+        margin: -6px 0;
+    }
+
     .breadcrumb a:hover {
         color: white;
         text-decoration: underline;
@@ -154,7 +161,7 @@
 }
 
     .attraction-card-info span {
-        font-size: 11px;
+        font-size: 12px;
         letter-spacing: 2px;
         color: var(--green);
     }
