@@ -24,24 +24,24 @@
 
 @await Html.PartialAsync("Components/PageHero", new PageHeroViewModel
 {
-    Eyebrow = "CITY",
+    Eyebrow = Text["City.Eyebrow"],
     Title = title,
     ImageUrl = Model.CityImage?.MediaUrl(),
-    Breadcrumbs = [new("Home", home.Url()), new(title)]
+    Breadcrumbs = [new(Text["Nav.Home"], home.Url()), new(title)]
 })
 
 
 <section class="page-content container">
 
     <div class="page-text">
-        <span class="section-label">ABOUT THE CITY</span>
+        <span class="section-label">@Text["City.About"]</span>
         <p>@Model.CityDescription</p>
     </div>
 
     @if (highlights.Count > 0)
     {
         <aside class="info-box">
-            <h2>Highlights</h2>
+            <h2>@Text["City.Highlights"]</h2>
 
             <ul class="highlight-list">
                 @foreach (var highlight in highlights)
@@ -62,9 +62,9 @@
 {
     <section class="attractions container">
 
-        <span class="section-label">THINGS TO SEE</span>
+        <span class="section-label">@Text["City.AttractionsLabel"]</span>
 
-        <h2>Attractions in @title</h2>
+        <h2>@Text.Format("City.AttractionsHeading", title)</h2>
 
         <div class="attraction-grid">
 
@@ -77,11 +77,12 @@
                 {
                     Variant = "attraction",
                     Url = attraction.Url(),
-                    Label = $"{i + 1:00} / ATTRACTION",
+                    Label = $"{i + 1:00} / {Text["Attraction.Eyebrow"]}",
                     Title = attractionTitle,
                     ImageUrl = attraction.Image?.MediaUrl(),
                     Subtitle = attraction.Location,
-                    Text = attraction.Description
+                    Text = attraction.Description,
+                    LinkText = Text["Common.ReadMore"]
                 })
             }
 

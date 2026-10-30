@@ -11,7 +11,7 @@
             <span class="nav-toggle-bar"></span>
             <span class="nav-toggle-bar"></span>
             <span class="nav-toggle-bar"></span>
-            <span class="visually-hidden">Menu</span>
+            <span class="visually-hidden">@Text["Nav.Menu"]</span>
         </button>
 
         <div class="nav-menu" id="site-menu">
@@ -27,8 +27,24 @@
                 }
             </ul>
 
+            @if (Model.Languages.Count > 1)
+            {
+                <ul class="language-switcher" aria-label="@Text["Nav.Language"]">
+                    @foreach (var language in Model.Languages)
+                    {
+                        <li>
+                            <a href="@language.Url"
+                               hreflang="@language.IsoCode"
+                               lang="@language.IsoCode"
+                               title="@language.Name"
+                               aria-current="@(language.IsCurrent ? "true" : null)">@language.Code</a>
+                        </li>
+                    }
+                </ul>
+            }
+
             <a href="@(Model.Home.Url)#destinations" class="nav-button">
-                Explore destinations ↗
+                @Text["Nav.ExploreDestinations"]
             </a>
 
         </div>

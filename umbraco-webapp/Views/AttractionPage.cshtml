@@ -22,39 +22,39 @@
 
 @await Html.PartialAsync("Components/PageHero", new PageHeroViewModel
 {
-    Eyebrow = "ATTRACTION",
+    Eyebrow = Text["Attraction.Eyebrow"],
     Title = title,
     ImageUrl = Model.Image?.MediaUrl(),
     Breadcrumbs = city == null
-        ? [new("Home", home.Url()), new(title)]
-        : [new("Home", home.Url()), new(cityTitle!, city.Url()), new(title)]
+        ? [new(Text["Nav.Home"], home.Url()), new(title)]
+        : [new(Text["Nav.Home"], home.Url()), new(cityTitle!, city.Url()), new(title)]
 })
 
 
 <section class="page-content container">
 
     <div class="page-text">
-        <span class="section-label">ABOUT THE PLACE</span>
+        <span class="section-label">@Text["Attraction.About"]</span>
         <p>@Model.Description</p>
 
         @if (city != null)
         {
             <a href="@city.Url()" class="primary-button">
-                Explore more in @cityTitle
+                @Text.Format("Attraction.ExploreMore", cityTitle)
                 <span>↗</span>
             </a>
         }
     </div>
 
     <aside class="info-box">
-        <h2>Location</h2>
+        <h2>@Text["Attraction.Location"]</h2>
 
         <p>@Model.Location</p>
 
         @if (city != null)
         {
             <p class="info-city">
-                City: <a href="@city.Url()">@cityTitle</a>
+                @Text["Attraction.City"] <a href="@city.Url()">@cityTitle</a>
             </p>
         }
     </aside>

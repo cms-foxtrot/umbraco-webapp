@@ -8,5 +8,8 @@ public class SiteNavigationViewModel
 
     public IReadOnlyList<NavigationItem> Destinations { get; init; } = [];
 
+    /// <summary>Only filled when the site is published in more than one language.</summary>
+    public IReadOnlyList<LanguageLink> Languages { get; init; } = [];
+
     public IEnumerable<NavigationItem> MainLinks => [Home, .. Destinations, Search];
 }

@@ -3,10 +3,12 @@
 @{
     Layout = "~/Views/Shared/_Layout.cshtml";
 
-    var resultLabel = Model.Results.Count == 1 ? "result" : "results";
+    var resultSummary = Model.Results.Count == 1
+        ? Text["Search.ResultCountOne"]
+        : Text.Format("Search.ResultCountMany", Model.Results.Count);
 
-    ViewData["Title"] = Model.HasQuery ? $"Search: {Model.Query}" : "Search";
-    ViewData["Description"] = "Search cities and attractions in Sweden.";
+    ViewData["Title"] = Model.HasQuery ? Text.Format("Search.PageTitleWithQuery", Model.Query) : Text["Search.PageTitle"];
+    ViewData["Description"] = Text["Search.Description"];
 }
 
 @section Styles {
@@ -17,13 +19,13 @@
 
     <div class="container">
 
-        <span class="eyebrow">SEARCH</span>
+        <span class="eyebrow">@Text["Search.Eyebrow"]</span>
 
-        <h1>Find your next destination</h1>
+        <h1>@Text["Search.Heading"]</h1>
 
-        <form class="search-form" action="/search" method="get" role="search">
+        <form class="search-form" action="@Model.SearchUrl" method="get" role="search">
 
-            <label for="search-input" class="visually-hidden">Search cities and attractions</label>
+            <label for="search-input" class="visually-hidden">@Text["Search.InputLabel"]</label>
 
             <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
                 <circle cx="11" cy="11" r="7" />
@@ -35,11 +37,11 @@
                    name="q"
                    value="@Model.Query"
                    maxlength="@umbraco_webapp.Models.SearchViewModel.MaxQueryLength"
-                   placeholder="Try Stockholm, Gamla Stan or museum"
+                   placeholder="@Text["Search.Placeholder"]"
                    autocomplete="off"
                    autofocus />
 
-            <button type="submit" class="primary-button">Search</button>
+            <button type="submit" class="primary-button">@Text["Search.Button"]</button>
 
         </form>
 
@@ -53,21 +55,21 @@
     @if (!Model.HasQuery)
     {
         <div class="search-message">
-            <h2>What would you like to explore?</h2>
-            <p>Search for a city, an attraction or a word such as "historic".</p>
+            <h2>@Text["Search.EmptyHeading"]</h2>
+            <p>@Text["Search.EmptyText"]</p>
         </div>
     }
     else if (Model.Results.Count == 0)
     {
         <div class="search-message">
-            <h2>No results for "@Model.Query"</h2>
-            <p>Check the spelling or try a broader word, for example a city name.</p>
+            <h2>@Text.Format("Search.NoResultsHeading", Model.Query)</h2>
+            <p>@Text["Search.NoResultsText"]</p>
         </div>
     }
     else
     {
         <p class="search-summary">
-            @Model.Results.Count @resultLabel for <strong>"@Model.Query"</strong>
+            @resultSummary <strong>"@Model.Query"</strong>
         </p>
 
         <div class="search-grid">
@@ -78,11 +80,11 @@
                 {
                     Variant = "search",
                     Url = result.Url,
-                    Label = result.Type.ToUpperInvariant(),
+                    Label = Text[result.Type == "City" ? "City.Eyebrow" : "Attraction.Eyebrow"],
                     Title = result.Title,
                     ImageUrl = result.ImageUrl,
                     Text = result.Excerpt,
-                    LinkText = "View page ↗"
+                    LinkText = Text["Search.ViewPage"]
                 })
             }
 

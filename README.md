@@ -70,22 +70,36 @@ In each Document Type, check the **Structure** tab:
 | CityPage | No | AttractionPage |
 | AttractionPage | No | None |
 
-### 6. Create test content
+### 6. Languages (English and Swedish)
 
-In **Content**, create and **Save and publish**:
+When the site starts, it adds the Swedish language (`sv-SE`) and the interface texts (menu, labels, search page) as dictionary items in **Translation**. You do not need to create them. Edits made in the Backoffice are kept; missing items are added again on the next start. The texts are defined in `Localization/SiteTexts.cs`.
+
+The page Document Types vary by culture, so every page has an English and a Swedish version. Images are shared between the languages.
+
+Set the language URLs once per database:
+
+1. In **Content**, hover over **Home** → `...` → **Culture and Hostnames**.
+2. Leave **Culture** on **Inherit**.
+3. Add the hostname `/en` with **English (United States)** and the hostname `/sv` with **Swedish (Sweden)**.
+4. Click **Save**.
+
+### 7. Create test content
+
+In **Content**, create the pages below. Use the language dropdown at the top of the editor to fill in both English and Swedish, then **Save and publish** both languages. Publish **Home** in a language before its child pages in that language.
 
 ```text
-Home (HomePage)
+Home / Hem (HomePage)
 └── Stockholm (CityPage)
-    └── Gamla Stan (AttractionPage)
+    └── Gamla Stan / Gamla stan (AttractionPage)
 ```
 
 Then check:
 
-- `/` shows the homepage with a Stockholm card
-- `/stockholm/` lists its attractions
-- `/stockholm/gamla-stan/` shows the attraction
-- `/search?q=Stockholm` returns the city and the attraction
+- `/en/` and `/sv/` show the homepage with a Stockholm card
+- `/en/stockholm/` and `/sv/stockholm/` list the attractions
+- `/en/stockholm/gamla-stan/` shows the attraction
+- `/en/search?q=Stockholm` and `/sv/search?q=Stockholm` return the city and the attraction
+- The **EN | SV** switcher in the header opens the same page in the other language
 
 Gothenburg and Swedish Lapland are placeholder cards on the homepage until CityPages with those exact names are created.
 
