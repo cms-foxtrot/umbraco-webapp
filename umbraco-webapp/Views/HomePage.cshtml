@@ -15,12 +15,12 @@
 
     if (string.IsNullOrWhiteSpace(pageTitle))
     {
-        pageTitle = "Welcome to Explore Sweden";
+        pageTitle = Text["Home.DefaultTitle"];
     }
 
     if (string.IsNullOrWhiteSpace(heroDescription))
     {
-        heroDescription = "Discover breathtaking nature, beautiful cities and unforgettable adventures.";
+        heroDescription = Text["Home.DefaultIntroduction"];
     }
 
     ViewData["Title"] = pageTitle;
@@ -34,7 +34,7 @@
     {
         <img class="hero-image"
              src="@heroImage.MediaUrl()"
-             alt="Beautiful scenery in Sweden" />
+             alt="@Text["Home.HeroImageAlt"]" />
     }
 
     <div class="hero-overlay"></div>
@@ -42,7 +42,7 @@
     <div class="hero-content container">
 
         <span class="eyebrow">
-            DISCOVER SCANDINAVIA
+            @Text["Home.Eyebrow"]
         </span>
 
         <h1>@pageTitle</h1>
@@ -50,15 +50,15 @@
         <p>@heroDescription</p>
 
         <a href="#destinations" class="primary-button">
-            Explore Destinations
+            @Text["Home.HeroButton"]
             <span>↗</span>
         </a>
 
     </div>
 
     <div class="hero-bottom container">
-        <span>SWEDEN • NORTHERN EUROPE</span>
-        <span>SCROLL TO EXPLORE ↓</span>
+        <span>@Text["Home.HeroLocation"]</span>
+        <span>@Text["Home.ScrollHint"]</span>
     </div>
 
 </section>
@@ -68,17 +68,15 @@
 <section class="intro container" id="about">
 
     <span class="section-label">
-        WELCOME TO SWEDEN
+        @Text["Home.IntroLabel"]
     </span>
 
     <h2>
-        A country made for <em>discovery.</em>
+        @Text["Home.IntroHeading"] <em>@Text["Home.IntroHeadingEmphasis"]</em>
     </h2>
 
     <p>
-        From colorful historic streets to peaceful forests,
-        crystal-clear lakes and the magical northern lights,
-        Sweden offers extraordinary experiences in every season.
+        @Text["Home.IntroText"]
     </p>
 
 </section>
@@ -91,14 +89,14 @@
 
         <div>
             <span class="section-label">
-                PLACES TO EXPLORE
+                @Text["Home.DestinationsLabel"]
             </span>
 
-            <h2>Popular destinations</h2>
+            <h2>@Text["Home.DestinationsHeading"]</h2>
         </div>
 
         <span class="section-note">
-            Find your next adventure ↗
+            @Text["Home.DestinationsNote"]
         </span>
 
     </div>
@@ -114,7 +112,7 @@
             @await Html.PartialAsync("Components/DestinationCard", new DestinationCardViewModel
             {
                 Url = city.Url(),
-                Label = $"{i + 1:00} / CITY",
+                Label = $"{i + 1:00} / {Text["City.Eyebrow"]}",
                 Title = cityTitle,
                 Text = city.CityDescription,
                 ImageUrl = city.CityImage?.MediaUrl(),
@@ -123,27 +121,27 @@
         }
 
 
-        @if (!cityNames.Contains("Gothenburg"))
+        @if (!cityNames.Contains(Text["Home.GothenburgTitle"]))
         {
             <!-- GOTHENBURG -->
             @await Html.PartialAsync("Components/DestinationCard", new DestinationCardViewModel
             {
-                Label = "02 / COAST",
-                Title = "Gothenburg",
-                Text = "Experience charming neighborhoods, fresh seafood and the stunning Swedish west coast.",
+                Label = $"02 / {Text["Home.GothenburgLabel"]}",
+                Title = Text["Home.GothenburgTitle"],
+                Text = Text["Home.GothenburgText"],
                 ImageClass = "gothenburg"
             })
         }
 
 
-        @if (!cityNames.Contains("Swedish Lapland"))
+        @if (!cityNames.Contains(Text["Home.LaplandTitle"]))
         {
             <!-- LAPLAND -->
             @await Html.PartialAsync("Components/DestinationCard", new DestinationCardViewModel
             {
-                Label = "03 / NATURE",
-                Title = "Swedish Lapland",
-                Text = "Explore Arctic wilderness, breathtaking landscapes and unforgettable northern lights.",
+                Label = $"03 / {Text["Home.LaplandLabel"]}",
+                Title = Text["Home.LaplandTitle"],
+                Text = Text["Home.LaplandText"],
                 ImageClass = "lapland"
             })
         }
@@ -159,22 +157,20 @@
     <div class="container experience-content">
 
         <span class="section-label">
-            THE SWEDISH EXPERIENCE
+            @Text["Home.ExperienceLabel"]
         </span>
 
         <h2>
-            Nature. Culture.<br />
-            Adventure.
+            @Text["Home.ExperienceHeadingLine1"]<br />
+            @Text["Home.ExperienceHeadingLine2"]
         </h2>
 
         <p>
-            Experience the magic of Sweden.
-            Discover peaceful forests, vibrant cities,
-            spectacular coastlines and unique traditions.
+            @Text["Home.ExperienceText"]
         </p>
 
         <a href="#destinations" class="primary-button">
-            Discover Sweden ↗
+            @Text["Home.ExperienceButton"]
         </a>
 
     </div>

@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Umbraco.Cms.Core;
 using Umbraco.Cms.Core.Models;
 using Umbraco.Cms.Core.Models.PublishedContent;
+using Umbraco.Cms.Core.Services;
 using Umbraco.Cms.Web.Common.PublishedModels;
 using Umbraco.Extensions;
 using umbraco_webapp.Models;
@@ -16,20 +17,45 @@ public class SearchController : Controller
     private static readonly CompareInfo Comparer = CultureInfo.InvariantCulture.CompareInfo;
 
     private readonly IPublishedContentQuery _contentQuery;
+    private readonly ILanguageService _languageService;
+    private readonly IVariationContextAccessor _variationContextAccessor;
 
-    public SearchController(IPublishedContentQuery contentQuery)
+    public SearchController(
+        IPublishedContentQuery contentQuery,
+        ILanguageService languageService,
+        IVariationContextAccessor variationContextAccessor)
     {
         _contentQuery = contentQuery;
+        _languageService = languageService;
+        _variationContextAccessor = variationContextAccessor;
     }
 
+    // "/search" searches the default language, "/sv/search" searches Swedish content.
     [HttpGet("search")]
-    public IActionResult Index(string? q)
+    [HttpGet("{lang:alpha:length(2)}/search")]
+    public async Task<IActionResult> Index(string? lang, string? q)
     {
+        if (lang != null)
+        {
+            var language = (await _languageService.GetAllAsync())
+                .FirstOrDefault(language => CultureInfo.GetCultureInfo(language.IsoCode).TwoLetterISOLanguageName
+                    .Equals(lang, StringComparison.OrdinalIgnoreCase));
+
+            if (language == null)
+            {
+                return NotFound();
+            }
+
+            _variationContextAccessor.VariationContext = new VariationContext(language.IsoCode);
+            CultureInfo.CurrentCulture = CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(language.IsoCode);
+        }
+
         var query = NormalizeQuery(q);
 
         var model = new SearchViewModel
         {
             Query = query,
+            SearchUrl = lang == null ? "/search" : $"/{lang.ToLowerInvariant()}/search",
             Results = query.Length > 0 ? Search(query) : []
         };
 
