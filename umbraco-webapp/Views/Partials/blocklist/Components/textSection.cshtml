@@ -1,0 +1,21 @@
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<Umbraco.Cms.Core.Models.Blocks.BlockListItem>
+
+@{
+    var heading = Model.Content.Value<string>("heading");
+    var paragraphs = (Model.Content.Value<string>("text") ?? string.Empty)
+        .Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+}
+
+<section class="text-section">
+
+    @if (!string.IsNullOrWhiteSpace(heading))
+    {
+        <h2>@heading</h2>
+    }
+
+    @foreach (var paragraph in paragraphs)
+    {
+        <p>@paragraph</p>
+    }
+
+</section>

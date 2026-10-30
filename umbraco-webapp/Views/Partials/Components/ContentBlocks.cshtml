@@ -1,0 +1,17 @@
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<Umbraco.Cms.Core.Models.PublishedContent.IPublishedContent>
+
+@*
+    Renders the page's "contentBlocks" Block List (Text section, Image with text, Quote).
+    Renders nothing when the page has no blocks or the property does not exist.
+*@
+
+@{
+    var blocks = Model.Value<Umbraco.Cms.Core.Models.Blocks.BlockListModel>("contentBlocks");
+}
+
+@if (blocks?.Any() == true)
+{
+    <div class="content-blocks container">
+        @await Html.PartialAsync("blocklist/default", blocks)
+    </div>
+}

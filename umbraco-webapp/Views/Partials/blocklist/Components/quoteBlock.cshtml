@@ -1,0 +1,24 @@
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<Umbraco.Cms.Core.Models.Blocks.BlockListItem>
+
+@{
+    var quote = Model.Content.Value<string>("quote");
+    var author = Model.Content.Value<string>("author");
+
+    if (string.IsNullOrWhiteSpace(quote))
+    {
+        return;
+    }
+}
+
+<figure class="quote-block">
+
+    <blockquote>
+        <p>@quote</p>
+    </blockquote>
+
+    @if (!string.IsNullOrWhiteSpace(author))
+    {
+        <figcaption>— @author</figcaption>
+    }
+
+</figure>

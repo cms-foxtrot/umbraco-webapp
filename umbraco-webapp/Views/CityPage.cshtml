@@ -1,5 +1,6 @@
 @using Umbraco.Cms.Web.Common.PublishedModels
 @using Umbraco.Extensions
+@using umbraco_webapp.Models
 @inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<CityPage>
 
 @{
@@ -18,32 +19,16 @@
 
 @section Styles {
     <link rel="stylesheet" href="/css/fox12-pages.css" />
+    <link rel="stylesheet" href="/css/fox13-blocks.css" />
 }
 
-<section class="page-hero">
-
-    @if (Model.CityImage != null)
-    {
-        <img class="page-hero-image" src="@Model.CityImage.MediaUrl()" alt="@title" />
-    }
-
-    <div class="page-hero-overlay"></div>
-
-    <div class="page-hero-content container">
-
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-            <a href="@home.Url()">Home</a>
-            <span>/</span>
-            <span>@title</span>
-        </nav>
-
-        <span class="eyebrow">CITY</span>
-
-        <h1>@title</h1>
-
-    </div>
-
-</section>
+@await Html.PartialAsync("Components/PageHero", new PageHeroViewModel
+{
+    Eyebrow = "CITY",
+    Title = title,
+    ImageUrl = Model.CityImage?.MediaUrl(),
+    Breadcrumbs = [new("Home", home.Url()), new(title)]
+})
 
 
 <section class="page-content container">
@@ -70,6 +55,9 @@
 </section>
 
 
+@await Html.PartialAsync("Components/ContentBlocks", Model)
+
+
 @if (attractions.Count > 0)
 {
     <section class="attractions container">
@@ -85,35 +73,16 @@
                 var attraction = attractions[i];
                 var attractionTitle = string.IsNullOrWhiteSpace(attraction.AttractionTitle) ? attraction.Name : attraction.AttractionTitle;
 
-                <a href="@attraction.Url()" class="attraction-card">
-
-                    @if (attraction.Image != null)
-                    {
-                        <img class="attraction-card-image" src="@attraction.Image.MediaUrl()" alt="@attractionTitle" loading="lazy" />
-                    }
-                    else
-                    {
-                        <div class="attraction-card-image"></div>
-                    }
-
-                    <div class="attraction-card-info">
-
-                        <span>@((i + 1).ToString("00")) / ATTRACTION</span>
-
-                        <h3>@attractionTitle</h3>
-
-                        @if (!string.IsNullOrWhiteSpace(attraction.Location))
-                        {
-                            <p class="attraction-location">@attraction.Location</p>
-                        }
-
-                        <p>@attraction.Description</p>
-
-                        <span class="read-more">Read more ↗</span>
-
-                    </div>
-
-                </a>
+                @await Html.PartialAsync("Components/Card", new CardViewModel
+                {
+                    Variant = "attraction",
+                    Url = attraction.Url(),
+                    Label = $"{i + 1:00} / ATTRACTION",
+                    Title = attractionTitle,
+                    ImageUrl = attraction.Image?.MediaUrl(),
+                    Subtitle = attraction.Location,
+                    Text = attraction.Description
+                })
             }
 
         </div>

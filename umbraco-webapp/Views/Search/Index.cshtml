@@ -74,33 +74,16 @@
 
             @foreach (var result in Model.Results)
             {
-                <a href="@result.Url" class="search-card">
-
-                    @if (!string.IsNullOrEmpty(result.ImageUrl))
-                    {
-                        <img class="search-card-image" src="@result.ImageUrl" alt="@result.Title" loading="lazy" />
-                    }
-                    else
-                    {
-                        <div class="search-card-image"></div>
-                    }
-
-                    <div class="search-card-info">
-
-                        <span>@result.Type.ToUpperInvariant()</span>
-
-                        <h3>@result.Title</h3>
-
-                        @if (!string.IsNullOrWhiteSpace(result.Excerpt))
-                        {
-                            <p>@result.Excerpt</p>
-                        }
-
-                        <span class="read-more">View page ↗</span>
-
-                    </div>
-
-                </a>
+                @await Html.PartialAsync("Components/Card", new umbraco_webapp.Models.CardViewModel
+                {
+                    Variant = "search",
+                    Url = result.Url,
+                    Label = result.Type.ToUpperInvariant(),
+                    Title = result.Title,
+                    ImageUrl = result.ImageUrl,
+                    Text = result.Excerpt,
+                    LinkText = "View page ↗"
+                })
             }
 
         </div>

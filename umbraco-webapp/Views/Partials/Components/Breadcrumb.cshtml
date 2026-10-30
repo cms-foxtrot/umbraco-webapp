@@ -1,0 +1,22 @@
+@model IReadOnlyList<umbraco_webapp.Models.BreadcrumbItem>
+
+<nav class="breadcrumb" aria-label="Breadcrumb">
+    @for (var i = 0; i < Model.Count; i++)
+    {
+        var item = Model[i];
+
+        if (i > 0)
+        {
+            <span>/</span>
+        }
+
+        if (item.Url != null)
+        {
+            <a href="@item.Url">@item.Title</a>
+        }
+        else
+        {
+            <span aria-current="page">@item.Title</span>
+        }
+    }
+</nav>
