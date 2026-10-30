@@ -1,0 +1,38 @@
+@{
+    var title = ViewData["Title"] as string;
+    var description = ViewData["Description"] as string;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    @if (!string.IsNullOrWhiteSpace(description))
+    {
+        <meta name="description" content="@description" />
+    }
+
+    <title>@(string.IsNullOrWhiteSpace(title) ? "Explore Sweden" : $"{title} | Explore Sweden")</title>
+
+    <link rel="stylesheet" href="/css/explore-sweden.css" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+
+<body>
+
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    @await Component.InvokeAsync("SiteNavigation", new { view = "Header" })
+
+    <main id="main-content">
+        @RenderBody()
+    </main>
+
+    @await Component.InvokeAsync("SiteNavigation", new { view = "Footer" })
+
+    <script src="/js/navigation.js" defer></script>
+
+</body>
+</html>

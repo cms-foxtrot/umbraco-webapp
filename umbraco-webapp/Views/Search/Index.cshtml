@@ -1,165 +1,109 @@
 @model umbraco_webapp.Models.SearchViewModel
 
 @{
-    Layout = null;
+    Layout = "~/Views/Shared/_Layout.cshtml";
 
     var resultLabel = Model.Results.Count == 1 ? "result" : "results";
+
+    ViewData["Title"] = Model.HasQuery ? $"Search: {Model.Query}" : "Search";
+    ViewData["Description"] = "Search cities and attractions in Sweden.";
 }
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-
-    <meta name="description" content="Search cities and attractions in Sweden." />
-
-    <title>@(Model.HasQuery ? $"Search: {Model.Query}" : "Search") | Explore Sweden</title>
-
-    <link rel="stylesheet" href="/css/explore-sweden.css" />
+@section Styles {
     <link rel="stylesheet" href="/css/fox16-search.css" />
-</head>
+}
 
-<body>
+<section class="search-hero">
 
-    <header class="site-header">
-        <nav class="navbar container" aria-label="Main navigation">
+    <div class="container">
 
-            <a href="/" class="logo">
-                EXPLORE<span>SWEDEN.</span>
-            </a>
+        <span class="eyebrow">SEARCH</span>
 
-            <a href="/#destinations" class="nav-button">
-                All destinations ↗
-            </a>
+        <h1>Find your next destination</h1>
 
-        </nav>
-    </header>
+        <form class="search-form" action="/search" method="get" role="search">
 
+            <label for="search-input" class="visually-hidden">Search cities and attractions</label>
 
-    <main>
+            <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <line x1="16.5" y1="16.5" x2="21" y2="21" />
+            </svg>
 
-        <section class="search-hero">
+            <input id="search-input"
+                   type="search"
+                   name="q"
+                   value="@Model.Query"
+                   maxlength="@umbraco_webapp.Models.SearchViewModel.MaxQueryLength"
+                   placeholder="Try Stockholm, Gamla Stan or museum"
+                   autocomplete="off"
+                   autofocus />
 
-            <div class="container">
+            <button type="submit" class="primary-button">Search</button>
 
-                <span class="eyebrow">SEARCH</span>
+        </form>
 
-                <h1>Find your next destination</h1>
+    </div>
 
-                <form class="search-form" action="/search" method="get" role="search">
-
-                    <label for="search-input" class="visually-hidden">Search cities and attractions</label>
-
-                    <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
-                        <circle cx="11" cy="11" r="7" />
-                        <line x1="16.5" y1="16.5" x2="21" y2="21" />
-                    </svg>
-
-                    <input id="search-input"
-                           type="search"
-                           name="q"
-                           value="@Model.Query"
-                           maxlength="@umbraco_webapp.Models.SearchViewModel.MaxQueryLength"
-                           placeholder="Try Stockholm, Gamla Stan or museum"
-                           autocomplete="off"
-                           autofocus />
-
-                    <button type="submit" class="primary-button">Search</button>
-
-                </form>
-
-            </div>
-
-        </section>
+</section>
 
 
-        <section class="search-results container" aria-live="polite">
+<section class="search-results container" aria-live="polite">
 
-            @if (!Model.HasQuery)
+    @if (!Model.HasQuery)
+    {
+        <div class="search-message">
+            <h2>What would you like to explore?</h2>
+            <p>Search for a city, an attraction or a word such as "historic".</p>
+        </div>
+    }
+    else if (Model.Results.Count == 0)
+    {
+        <div class="search-message">
+            <h2>No results for "@Model.Query"</h2>
+            <p>Check the spelling or try a broader word, for example a city name.</p>
+        </div>
+    }
+    else
+    {
+        <p class="search-summary">
+            @Model.Results.Count @resultLabel for <strong>"@Model.Query"</strong>
+        </p>
+
+        <div class="search-grid">
+
+            @foreach (var result in Model.Results)
             {
-                <div class="search-message">
-                    <h2>What would you like to explore?</h2>
-                    <p>Search for a city, an attraction or a word such as "historic".</p>
-                </div>
-            }
-            else if (Model.Results.Count == 0)
-            {
-                <div class="search-message">
-                    <h2>No results for "@Model.Query"</h2>
-                    <p>Check the spelling or try a broader word, for example a city name.</p>
-                </div>
-            }
-            else
-            {
-                <p class="search-summary">
-                    @Model.Results.Count @resultLabel for <strong>"@Model.Query"</strong>
-                </p>
+                <a href="@result.Url" class="search-card">
 
-                <div class="search-grid">
-
-                    @foreach (var result in Model.Results)
+                    @if (!string.IsNullOrEmpty(result.ImageUrl))
                     {
-                        <a href="@result.Url" class="search-card">
-
-                            @if (!string.IsNullOrEmpty(result.ImageUrl))
-                            {
-                                <img class="search-card-image" src="@result.ImageUrl" alt="@result.Title" loading="lazy" />
-                            }
-                            else
-                            {
-                                <div class="search-card-image"></div>
-                            }
-
-                            <div class="search-card-info">
-
-                                <span>@result.Type.ToUpperInvariant()</span>
-
-                                <h3>@result.Title</h3>
-
-                                @if (!string.IsNullOrWhiteSpace(result.Excerpt))
-                                {
-                                    <p>@result.Excerpt</p>
-                                }
-
-                                <span class="read-more">View page ↗</span>
-
-                            </div>
-
-                        </a>
+                        <img class="search-card-image" src="@result.ImageUrl" alt="@result.Title" loading="lazy" />
+                    }
+                    else
+                    {
+                        <div class="search-card-image"></div>
                     }
 
-                </div>
+                    <div class="search-card-info">
+
+                        <span>@result.Type.ToUpperInvariant()</span>
+
+                        <h3>@result.Title</h3>
+
+                        @if (!string.IsNullOrWhiteSpace(result.Excerpt))
+                        {
+                            <p>@result.Excerpt</p>
+                        }
+
+                        <span class="read-more">View page ↗</span>
+
+                    </div>
+
+                </a>
             }
 
-        </section>
-
-    </main>
-
-
-    <footer>
-
-        <div class="container footer-content">
-
-            <div>
-                <div class="footer-logo">
-                    EXPLORE SWEDEN.
-                </div>
-
-                <p>Your journey starts here.</p>
-            </div>
-
-            <div>
-                <p>Explore Sweden — CMS Project</p>
-
-                <p>
-                    © @DateTime.Now.Year Explore Sweden
-                </p>
-            </div>
-
         </div>
+    }
 
-    </footer>
-
-</body>
-</html>
+</section>
