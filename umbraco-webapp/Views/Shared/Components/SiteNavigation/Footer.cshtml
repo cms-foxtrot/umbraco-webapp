@@ -1,0 +1,50 @@
+@model umbraco_webapp.Models.SiteNavigationViewModel
+
+<footer class="site-footer">
+
+    <div class="container footer-content">
+
+        <div>
+            <a href="@Model.Home.Url" class="footer-logo">
+                EXPLORE SWEDEN.
+            </a>
+
+            <p>Your journey starts here.</p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Footer navigation">
+
+            @if (Model.Destinations.Count > 0)
+            {
+                <div class="footer-column">
+                    <h2>Destinations</h2>
+
+                    <ul>
+                        @foreach (var item in Model.Destinations)
+                        {
+                            <li><a href="@item.Url">@item.Title</a></li>
+                        }
+                    </ul>
+                </div>
+            }
+
+            <div class="footer-column">
+                <h2>Explore</h2>
+
+                <ul>
+                    <li><a href="@Model.Home.Url">@Model.Home.Title</a></li>
+                    <li><a href="@Model.Search.Url">@Model.Search.Title</a></li>
+                </ul>
+            </div>
+
+        </nav>
+
+    </div>
+
+    <div class="container footer-bottom">
+        <p>Explore Sweden — CMS Project</p>
+
+        <p>© @DateTime.Now.Year Explore Sweden</p>
+    </div>
+
+</footer>

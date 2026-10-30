@@ -3,7 +3,7 @@
 @inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<CityPage>
 
 @{
-    Layout = null;
+    Layout = "~/Views/Shared/_Layout.cshtml";
 
     var title = string.IsNullOrWhiteSpace(Model.CityTitle) ? Model.Name : Model.CityTitle;
     var home = Model.Root();
@@ -11,168 +11,112 @@
     var highlights = (Model.Highlights ?? string.Empty)
         .Split(new[] { '\n', ',' }, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
         .ToList();
+
+    ViewData["Title"] = title;
+    ViewData["Description"] = Model.CityDescription;
 }
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-
-    <meta name="description" content="@Model.CityDescription" />
-
-    <title>@title | Explore Sweden</title>
-
-    <link rel="stylesheet" href="/css/explore-sweden.css" />
+@section Styles {
     <link rel="stylesheet" href="/css/fox12-pages.css" />
-</head>
+}
 
-<body>
+<section class="page-hero">
 
-    <header class="site-header">
-        <nav class="navbar container" aria-label="Main navigation">
+    @if (Model.CityImage != null)
+    {
+        <img class="page-hero-image" src="@Model.CityImage.MediaUrl()" alt="@title" />
+    }
 
-            <a href="@home.Url()" class="logo">
-                EXPLORE<span>SWEDEN.</span>
-            </a>
+    <div class="page-hero-overlay"></div>
 
-            <a href="@home.Url()#destinations" class="nav-button">
-                All destinations ↗
-            </a>
+    <div class="page-hero-content container">
 
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="@home.Url()">Home</a>
+            <span>/</span>
+            <span>@title</span>
         </nav>
-    </header>
+
+        <span class="eyebrow">CITY</span>
+
+        <h1>@title</h1>
+
+    </div>
+
+</section>
 
 
-    <main>
+<section class="page-content container">
 
-        <section class="page-hero">
+    <div class="page-text">
+        <span class="section-label">ABOUT THE CITY</span>
+        <p>@Model.CityDescription</p>
+    </div>
 
-            @if (Model.CityImage != null)
+    @if (highlights.Count > 0)
+    {
+        <aside class="info-box">
+            <h2>Highlights</h2>
+
+            <ul class="highlight-list">
+                @foreach (var highlight in highlights)
+                {
+                    <li>@highlight</li>
+                }
+            </ul>
+        </aside>
+    }
+
+</section>
+
+
+@if (attractions.Count > 0)
+{
+    <section class="attractions container">
+
+        <span class="section-label">THINGS TO SEE</span>
+
+        <h2>Attractions in @title</h2>
+
+        <div class="attraction-grid">
+
+            @for (var i = 0; i < attractions.Count; i++)
             {
-                <img class="page-hero-image" src="@Model.CityImage.MediaUrl()" alt="@title" />
-            }
+                var attraction = attractions[i];
+                var attractionTitle = string.IsNullOrWhiteSpace(attraction.AttractionTitle) ? attraction.Name : attraction.AttractionTitle;
 
-            <div class="page-hero-overlay"></div>
+                <a href="@attraction.Url()" class="attraction-card">
 
-            <div class="page-hero-content container">
-
-                <nav class="breadcrumb" aria-label="Breadcrumb">
-                    <a href="@home.Url()">Home</a>
-                    <span>/</span>
-                    <span>@title</span>
-                </nav>
-
-                <span class="eyebrow">CITY</span>
-
-                <h1>@title</h1>
-
-            </div>
-
-        </section>
-
-
-        <section class="page-content container">
-
-            <div class="page-text">
-                <span class="section-label">ABOUT THE CITY</span>
-                <p>@Model.CityDescription</p>
-            </div>
-
-            @if (highlights.Count > 0)
-            {
-                <aside class="info-box">
-                    <h2>Highlights</h2>
-
-                    <ul class="highlight-list">
-                        @foreach (var highlight in highlights)
-                        {
-                            <li>@highlight</li>
-                        }
-                    </ul>
-                </aside>
-            }
-
-        </section>
-
-
-        @if (attractions.Count > 0)
-        {
-            <section class="attractions container">
-
-                <span class="section-label">THINGS TO SEE</span>
-
-                <h2>Attractions in @title</h2>
-
-                <div class="attraction-grid">
-
-                    @for (var i = 0; i < attractions.Count; i++)
+                    @if (attraction.Image != null)
                     {
-                        var attraction = attractions[i];
-                        var attractionTitle = string.IsNullOrWhiteSpace(attraction.AttractionTitle) ? attraction.Name : attraction.AttractionTitle;
-
-                        <a href="@attraction.Url()" class="attraction-card">
-
-                            @if (attraction.Image != null)
-                            {
-                                <img class="attraction-card-image" src="@attraction.Image.MediaUrl()" alt="@attractionTitle" loading="lazy" />
-                            }
-                            else
-                            {
-                                <div class="attraction-card-image"></div>
-                            }
-
-                            <div class="attraction-card-info">
-
-                                <span>@((i + 1).ToString("00")) / ATTRACTION</span>
-
-                                <h3>@attractionTitle</h3>
-
-                                @if (!string.IsNullOrWhiteSpace(attraction.Location))
-                                {
-                                    <p class="attraction-location">@attraction.Location</p>
-                                }
-
-                                <p>@attraction.Description</p>
-
-                                <span class="read-more">Read more ↗</span>
-
-                            </div>
-
-                        </a>
+                        <img class="attraction-card-image" src="@attraction.Image.MediaUrl()" alt="@attractionTitle" loading="lazy" />
+                    }
+                    else
+                    {
+                        <div class="attraction-card-image"></div>
                     }
 
-                </div>
+                    <div class="attraction-card-info">
 
-            </section>
-        }
+                        <span>@((i + 1).ToString("00")) / ATTRACTION</span>
 
-    </main>
+                        <h3>@attractionTitle</h3>
 
+                        @if (!string.IsNullOrWhiteSpace(attraction.Location))
+                        {
+                            <p class="attraction-location">@attraction.Location</p>
+                        }
 
-    <footer>
+                        <p>@attraction.Description</p>
 
-        <div class="container footer-content">
+                        <span class="read-more">Read more ↗</span>
 
-            <div>
-                <div class="footer-logo">
-                    EXPLORE SWEDEN.
-                </div>
+                    </div>
 
-                <p>Your journey starts here.</p>
-            </div>
-
-            <div>
-                <p>Explore Sweden — CMS Project</p>
-
-                <p>
-                    © @DateTime.Now.Year Explore Sweden
-                </p>
-            </div>
+                </a>
+            }
 
         </div>
 
-    </footer>
-
-</body>
-</html>
+    </section>
+}
