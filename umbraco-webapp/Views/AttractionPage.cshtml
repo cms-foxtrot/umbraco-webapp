@@ -1,5 +1,6 @@
 @using Umbraco.Cms.Web.Common.PublishedModels
 @using Umbraco.Extensions
+@using umbraco_webapp.Models
 @inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<AttractionPage>
 
 @{
@@ -16,37 +17,18 @@
 
 @section Styles {
     <link rel="stylesheet" href="/css/fox12-pages.css" />
+    <link rel="stylesheet" href="/css/fox13-blocks.css" />
 }
 
-<section class="page-hero">
-
-    @if (Model.Image != null)
-    {
-        <img class="page-hero-image" src="@Model.Image.MediaUrl()" alt="@title" />
-    }
-
-    <div class="page-hero-overlay"></div>
-
-    <div class="page-hero-content container">
-
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-            <a href="@home.Url()">Home</a>
-            <span>/</span>
-            @if (city != null)
-            {
-                <a href="@city.Url()">@cityTitle</a>
-                <span>/</span>
-            }
-            <span>@title</span>
-        </nav>
-
-        <span class="eyebrow">ATTRACTION</span>
-
-        <h1>@title</h1>
-
-    </div>
-
-</section>
+@await Html.PartialAsync("Components/PageHero", new PageHeroViewModel
+{
+    Eyebrow = "ATTRACTION",
+    Title = title,
+    ImageUrl = Model.Image?.MediaUrl(),
+    Breadcrumbs = city == null
+        ? [new("Home", home.Url()), new(title)]
+        : [new("Home", home.Url()), new(cityTitle!, city.Url()), new(title)]
+})
 
 
 <section class="page-content container">
@@ -78,3 +60,6 @@
     </aside>
 
 </section>
+
+
+@await Html.PartialAsync("Components/ContentBlocks", Model)

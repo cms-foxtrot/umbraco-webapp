@@ -1,0 +1,25 @@
+@model umbraco_webapp.Models.PageHeroViewModel
+
+<section class="page-hero">
+
+    @if (!string.IsNullOrEmpty(Model.ImageUrl))
+    {
+        <img class="page-hero-image" src="@Model.ImageUrl" alt="@Model.Title" />
+    }
+
+    <div class="page-hero-overlay"></div>
+
+    <div class="page-hero-content container">
+
+        @if (Model.Breadcrumbs.Count > 0)
+        {
+            @await Html.PartialAsync("Components/Breadcrumb", Model.Breadcrumbs)
+        }
+
+        <span class="eyebrow">@Model.Eyebrow</span>
+
+        <h1>@Model.Title</h1>
+
+    </div>
+
+</section>

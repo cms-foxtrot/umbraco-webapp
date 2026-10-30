@@ -2,6 +2,7 @@
 @using Umbraco.Extensions;
 @inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<ContentModels.HomePage>
 @using ContentModels = Umbraco.Cms.Web.Common.PublishedModels;
+@using umbraco_webapp.Models;
 
 @{
     Layout = "~/Views/Shared/_Layout.cshtml";
@@ -110,80 +111,41 @@
             var city = cities[i];
             var cityTitle = string.IsNullOrWhiteSpace(city.CityTitle) ? city.Name : city.CityTitle;
 
-            <article class="destination-card">
-                <a href="@city.Url()">
-
-                    @if (city.CityImage != null)
-                    {
-                        <div class="card-image" style="background-image: url('@city.CityImage.MediaUrl()')"></div>
-                    }
-                    else
-                    {
-                        <div class="card-image @city.Name.ToLowerInvariant()"></div>
-                    }
-
-                    <div class="card-info">
-
-                        <span>@((i + 1).ToString("00")) / CITY</span>
-
-                        <h3>@cityTitle</h3>
-
-                        <p>@city.CityDescription</p>
-
-                    </div>
-
-                </a>
-            </article>
+            @await Html.PartialAsync("Components/DestinationCard", new DestinationCardViewModel
+            {
+                Url = city.Url(),
+                Label = $"{i + 1:00} / CITY",
+                Title = cityTitle,
+                Text = city.CityDescription,
+                ImageUrl = city.CityImage?.MediaUrl(),
+                ImageClass = city.Name.ToLowerInvariant()
+            })
         }
 
 
         @if (!cityNames.Contains("Gothenburg"))
         {
             <!-- GOTHENBURG -->
-            <article class="destination-card">
-
-                <div class="card-image gothenburg"></div>
-
-                <div class="card-info">
-
-                    <span>02 / COAST</span>
-
-                    <h3>Gothenburg</h3>
-
-                    <p>
-                        Experience charming neighborhoods,
-                        fresh seafood and the stunning
-                        Swedish west coast.
-                    </p>
-
-                </div>
-
-            </article>
+            @await Html.PartialAsync("Components/DestinationCard", new DestinationCardViewModel
+            {
+                Label = "02 / COAST",
+                Title = "Gothenburg",
+                Text = "Experience charming neighborhoods, fresh seafood and the stunning Swedish west coast.",
+                ImageClass = "gothenburg"
+            })
         }
 
 
         @if (!cityNames.Contains("Swedish Lapland"))
         {
             <!-- LAPLAND -->
-            <article class="destination-card">
-
-                <div class="card-image lapland"></div>
-
-                <div class="card-info">
-
-                    <span>03 / NATURE</span>
-
-                    <h3>Swedish Lapland</h3>
-
-                    <p>
-                        Explore Arctic wilderness,
-                        breathtaking landscapes and
-                        unforgettable northern lights.
-                    </p>
-
-                </div>
-
-            </article>
+            @await Html.PartialAsync("Components/DestinationCard", new DestinationCardViewModel
+            {
+                Label = "03 / NATURE",
+                Title = "Swedish Lapland",
+                Text = "Explore Arctic wilderness, breathtaking landscapes and unforgettable northern lights.",
+                ImageClass = "lapland"
+            })
         }
 
     </div>

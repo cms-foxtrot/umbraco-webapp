@@ -35,15 +35,21 @@ The exports are in `umbraco-webapp/UmbracoExports/`:
 
 | File | Document Type |
 |---|---|
+| `10006c56-8b48-4dbb-86cb-1c8e2b50d5ba.udt` | Text Section (element type) |
+| `ece097a7-e8a8-41b5-854c-37a0f9a4636b.udt` | Image With Text (element type) |
+| `5dd64695-b652-4bdc-8619-5b9ffd047c13.udt` | Quote Block (element type) |
 | `1a5aca59-5aa8-4131-a617-a676a1698aa9.udt` | AttractionPage |
 | `c13fa3b1-21c1-4453-97f6-e7edf9663c0b.udt` | CityPage |
 | `66542c35-ac30-4b8f-a28d-7f89cdf319a3.udt` | HomePage |
 
 In **Settings → Document Types → `...` → Import**, import them in this order:
 
-1. AttractionPage
-2. CityPage (allows AttractionPage as a child)
-3. HomePage (allows CityPage as a child)
+1. Text Section, Image With Text and Quote Block
+2. AttractionPage
+3. CityPage (allows AttractionPage as a child)
+4. HomePage (allows CityPage as a child)
+
+CityPage and AttractionPage have a **Content Blocks** property (alias `contentBlocks`, Block List). A `.udt` file does not contain the Block List data type itself, so check that the property exists after the import. If it is missing, add it by hand: **Add property** → name `Content Blocks` → **Block List** → under **Blocks**, add Text Section, Image With Text and Quote Block → **Submit** → **Save**. On the second Document Type, choose the same Block List configuration instead of creating a new one.
 
 ### 4. Link the templates
 

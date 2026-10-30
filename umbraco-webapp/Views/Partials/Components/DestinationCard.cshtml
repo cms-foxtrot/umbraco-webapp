@@ -1,0 +1,40 @@
+@model umbraco_webapp.Models.DestinationCardViewModel
+
+@{
+    void CardContent()
+    {
+        if (!string.IsNullOrEmpty(Model.ImageUrl))
+        {
+            <div class="card-image" style="background-image: url('@Model.ImageUrl')"></div>
+        }
+        else
+        {
+            <div class="card-image @Model.ImageClass"></div>
+        }
+
+        <div class="card-info">
+
+            <span>@Model.Label</span>
+
+            <h3>@Model.Title</h3>
+
+            <p>@Model.Text</p>
+
+        </div>
+    }
+}
+
+<article class="destination-card">
+
+    @if (Model.Url != null)
+    {
+        <a href="@Model.Url">
+            @{ CardContent(); }
+        </a>
+    }
+    else
+    {
+        CardContent();
+    }
+
+</article>
