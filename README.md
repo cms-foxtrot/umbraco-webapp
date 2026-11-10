@@ -101,7 +101,16 @@ Then check:
 - `/en/search?q=Stockholm` and `/sv/search?q=Stockholm` return the city and the attraction
 - The **EN | SV** switcher in the header opens the same page in the other language
 
-Gothenburg and Swedish Lapland are placeholder cards on the homepage until CityPages with those exact names are created.
+Gothenburg and Swedish Lapland are placeholder cards on the homepage until CityPages with those exact names are created. Name them **Gothenburg / Göteborg** and **Swedish Lapland / Svenska Lappland** (English / Swedish) so the placeholder cards are replaced.
+
+### 8. Weather on city pages
+
+City pages show the current weather from [Open-Meteo](https://open-meteo.com/). The API is free and needs no API key.
+
+1. Add two properties to the **CityPage** Document Type: **Latitude** (alias `latitude`) and **Longitude** (alias `longitude`), both **Textstring**, not varying by culture. On a new database you can instead import the updated `CityPage` export, which already contains them.
+2. On each CityPage, enter the coordinates in decimal degrees, for example Stockholm `59.3293` / `18.0686`, Gothenburg `57.7089` / `11.9746` and Swedish Lapland (Kiruna) `67.8558` / `20.2253`. Then **Save and publish**.
+
+The weather is cached for two hours. A background job (`Weather/WeatherRefreshJob.cs`) refreshes it for all published cities every 30 minutes. Pages without coordinates simply show no weather box.
 
 ## Working with Git
 
