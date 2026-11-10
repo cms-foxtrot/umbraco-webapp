@@ -1,0 +1,34 @@
+@model umbraco_webapp.Weather.WeatherInfo?
+
+<aside class="weather-box" aria-labelledby="weather-heading">
+
+    <h2 id="weather-heading">@Text["Weather.Heading"]</h2>
+
+    @if (Model == null)
+    {
+        <p class="weather-unavailable">@Text["Weather.Unavailable"]</p>
+    }
+    else
+    {
+        <div class="weather-now">
+
+            <span class="weather-icon" aria-hidden="true">@Model.Icon</span>
+
+            <div>
+                <p class="weather-temperature">@Model.RoundedTemperature °C</p>
+                <p class="weather-condition">@Text[Model.ConditionKey]</p>
+            </div>
+
+        </div>
+
+        <ul class="weather-details">
+            <li>@Text.Format("Weather.Wind", Model.WindSpeed)</li>
+            <li>@Text.Format("Weather.Updated", Model.ObservedAt)</li>
+        </ul>
+    }
+
+    <p class="weather-source">
+        <a href="https://open-meteo.com/" target="_blank" rel="noopener">@Text["Weather.Source"]</a>
+    </p>
+
+</aside>

@@ -88,5 +88,21 @@ namespace Umbraco.Cms.Web.Common.PublishedModels
 		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
 		[ImplementPropertyType("highlights")]
 		public virtual string Highlights => this.Value<string>(_publishedValueFallback, "highlights");
+
+		///<summary>
+		/// Latitude: Used for the weather. Decimal degrees, for example 57.7089.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "18.2.1+e573de0")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("latitude")]
+		public virtual string Latitude => this.Value<string>(_publishedValueFallback, "latitude");
+
+		///<summary>
+		/// Longitude: Used for the weather. Decimal degrees, for example 11.9746.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "18.2.1+e573de0")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("longitude")]
+		public virtual string Longitude => this.Value<string>(_publishedValueFallback, "longitude");
 	}
 }

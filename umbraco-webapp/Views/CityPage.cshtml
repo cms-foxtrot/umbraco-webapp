@@ -12,6 +12,7 @@
     var highlights = (Model.Highlights ?? string.Empty)
         .Split(new[] { '\n', ',' }, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
         .ToList();
+    var hasWeather = umbraco_webapp.Weather.Coordinates.TryParse(Model.Latitude, Model.Longitude, out var latitude, out var longitude);
 
     ViewData["Title"] = title;
     ViewData["Description"] = Model.CityDescription;
@@ -20,6 +21,7 @@
 @section Styles {
     <link rel="stylesheet" href="/css/fox12-pages.css" />
     <link rel="stylesheet" href="/css/fox13-blocks.css" />
+    <link rel="stylesheet" href="/css/fox20-weather.css" />
 }
 
 @await Html.PartialAsync("Components/PageHero", new PageHeroViewModel
@@ -38,18 +40,30 @@
         <p>@Model.CityDescription</p>
     </div>
 
-    @if (highlights.Count > 0)
+    @if (hasWeather || highlights.Count > 0)
     {
-        <aside class="info-box">
-            <h2>@Text["City.Highlights"]</h2>
+        <div class="page-aside">
 
-            <ul class="highlight-list">
-                @foreach (var highlight in highlights)
-                {
-                    <li>@highlight</li>
-                }
-            </ul>
-        </aside>
+            @if (hasWeather)
+            {
+                @await Component.InvokeAsync("CityWeather", new { latitude, longitude })
+            }
+
+            @if (highlights.Count > 0)
+            {
+                <aside class="info-box">
+                    <h2>@Text["City.Highlights"]</h2>
+
+                    <ul class="highlight-list">
+                        @foreach (var highlight in highlights)
+                        {
+                            <li>@highlight</li>
+                        }
+                    </ul>
+                </aside>
+            }
+
+        </div>
     }
 
 </section>

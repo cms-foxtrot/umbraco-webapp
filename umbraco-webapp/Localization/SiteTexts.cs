@@ -78,7 +78,22 @@ public static class SiteTexts
         ("Search.NoResultsText", "Check the spelling or try a broader word, for example a city name.", "Kontrollera stavningen eller prova ett bredare ord, till exempel ett stadsnamn."),
         ("Search.ResultCountOne", "1 result for", "1 resultat för"),
         ("Search.ResultCountMany", "{0} results for", "{0} resultat för"),
-        ("Search.ViewPage", "View page ↗", "Visa sidan ↗")
+        ("Search.ViewPage", "View page ↗", "Visa sidan ↗"),
+
+        // Weather on city pages
+        ("Weather.Heading", "Weather now", "Vädret just nu"),
+        ("Weather.Wind", "Wind {0:0.#} m/s", "Vind {0:0.#} m/s"),
+        ("Weather.Updated", "Updated {0:HH:mm} local time", "Uppdaterat {0:HH:mm} lokal tid"),
+        ("Weather.Unavailable", "Weather information is not available right now.", "Väderinformationen är inte tillgänglig just nu."),
+        ("Weather.Source", "Weather data by Open-Meteo.com", "Väderdata från Open-Meteo.com"),
+        ("Weather.Clear", "Clear sky", "Klart"),
+        ("Weather.PartlyCloudy", "Partly cloudy", "Halvklart"),
+        ("Weather.Cloudy", "Cloudy", "Mulet"),
+        ("Weather.Fog", "Fog", "Dimma"),
+        ("Weather.Drizzle", "Drizzle", "Duggregn"),
+        ("Weather.Rain", "Rain", "Regn"),
+        ("Weather.Snow", "Snow", "Snö"),
+        ("Weather.Thunderstorm", "Thunderstorm", "Åska")
     ];
 
     private static readonly Dictionary<string, (string English, string Swedish)> ByKey =
