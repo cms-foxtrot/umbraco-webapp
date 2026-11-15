@@ -12,7 +12,7 @@
     var highlights = (Model.Highlights ?? string.Empty)
         .Split(new[] { '\n', ',' }, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
         .ToList();
-    var hasWeather = umbraco_webapp.Weather.Coordinates.TryParse(Model.Latitude, Model.Longitude, out var latitude, out var longitude);
+    var hasWeather = umbraco_webapp.Weather.CityCoordinates.TryGet(Model, out var latitude, out var longitude);
 
     ViewData["Title"] = title;
     ViewData["Description"] = Model.CityDescription;
