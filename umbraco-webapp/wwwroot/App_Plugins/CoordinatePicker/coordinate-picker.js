@@ -6,20 +6,9 @@ import { html, css, nothing } from "@umbraco-cms/backoffice/external/lit";
 import { UmbLitElement } from "@umbraco-cms/backoffice/lit-element";
 import { UmbFormControlMixin } from "@umbraco-cms/backoffice/validation";
 import { UmbChangeEvent } from "@umbraco-cms/backoffice/event";
+import { formatNumber, fromStoredValue, parseNumber, toStoredValue } from "./coordinate-value.js";
 
 const GEOCODING_URL = "https://geocoding-api.open-meteo.com/v1/search";
-const NUMBER_PATTERN = /^-?\d{1,3}(\.\d+)?$/;
-
-/** Turns "57,7089" or " 57.7089 " into 57.7089. Returns null if the text is not a plain decimal number. */
-function parseNumber(text) {
-    const normalized = (text ?? "").trim().replace(",", ".");
-    return NUMBER_PATTERN.test(normalized) ? Number(normalized) : null;
-}
-
-/** Rounds to 4 decimals (about 10 m) and drops trailing zeros: 59.32930 -> "59.3293". */
-function formatNumber(number) {
-    return String(Number(number.toFixed(4)));
-}
 
 export class FoxCoordinatePickerElement extends UmbFormControlMixin(UmbLitElement, undefined) {
     static properties = {
@@ -62,9 +51,7 @@ export class FoxCoordinatePickerElement extends UmbFormControlMixin(UmbLitElemen
             return;
         }
 
-        const [latitude = "", longitude = ""] = (value ?? "").split(",");
-        this._latitude = latitude.trim();
-        this._longitude = longitude.trim();
+        [this._latitude, this._longitude] = fromStoredValue(value);
     }
 
     #validationMessage() {
@@ -102,15 +89,9 @@ export class FoxCoordinatePickerElement extends UmbFormControlMixin(UmbLitElemen
     }
 
     #save() {
-        const coordinates = this.#coordinates();
-        const bothEmpty = this._latitude.trim() === "" && this._longitude.trim() === "";
-
-        // Invalid input is kept as typed; the validator blocks saving until it is fixed.
-        this.#ownValue = bothEmpty
-            ? undefined
-            : coordinates
-              ? `${formatNumber(coordinates.latitude)},${formatNumber(coordinates.longitude)}`
-              : `${this._latitude.trim()},${this._longitude.trim()}`;
+        // Invalid input is still saved to the draft (Umbraco only blocks publishing),
+        // so it is stored with dots and reloads into the same two fields.
+        this.#ownValue = toStoredValue(this._latitude, this._longitude);
 
         this.value = this.#ownValue;
         this.dispatchEvent(new UmbChangeEvent());

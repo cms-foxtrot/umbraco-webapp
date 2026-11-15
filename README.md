@@ -124,7 +124,7 @@ The Coordinate Picker (FOX-19) is a backoffice property editor in `wwwroot/App_P
 - `umbraco-package.json` registers it as a property editor UI (`Fox.PropertyEditorUi.CoordinatePicker`) on top of Umbraco's plain string editor.
 - `coordinate-picker.js` is the editor itself, a web component built with Lit from the backoffice. No npm or build step is needed.
 
-It saves one text value, `latitude,longitude` with dots, for example `59.3293,18.0686`. The place search uses the free [Open-Meteo geocoding API](https://open-meteo.com/en/docs/geocoding-api), no API key needed. Values outside −90…90 / −180…180, or only one of the two numbers, block saving.
+It saves one text value, `latitude,longitude` with dots, for example `59.3293,18.0686`. The place search uses the free [Open-Meteo geocoding API](https://open-meteo.com/en/docs/geocoding-api), no API key needed. Values outside −90…90 / −180…180, or only one of the two numbers, block publishing. A draft can still be saved with them, so fix the red message before you publish.
 
 You do not need to set anything up. When the site starts, `Weather/CoordinatePickerSetupHandler.cs` creates the **Coordinate Picker** data type and adds **Location** to CityPage if they are missing. Existing data types and properties are never changed.
 
@@ -139,6 +139,12 @@ dotnet test umbraco-webapp.Tests
 ```
 
 If Visual Studio is running the site, stop it first, because the running site locks the build output.
+
+The Coordinate Picker's JavaScript tests use Node's built-in test runner (Node 22 or later, no npm install):
+
+```powershell
+node --test "umbraco-webapp.Tests/js/*.test.mjs"
+```
 
 ## Working with Git
 
