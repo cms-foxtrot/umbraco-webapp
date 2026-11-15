@@ -14,6 +14,20 @@ public static class Coordinates
         return hasLatitude && hasLongitude;
     }
 
+    /// <summary>
+    /// Reads the value saved by the Coordinate Picker: "latitude,longitude" with dots, for example "59.3293,18.0686".
+    /// Returns false if the value is missing, malformed or out of range.
+    /// </summary>
+    public static bool TryParseLocation(string? location, out decimal latitude, out decimal longitude)
+    {
+        latitude = 0;
+        longitude = 0;
+
+        var parts = location?.Split(',');
+
+        return parts?.Length == 2 && TryParse(parts[0], parts[1], out latitude, out longitude);
+    }
+
     private static bool TryParseValue(string? text, decimal maxAbsolute, out decimal value)
     {
         value = 0;
