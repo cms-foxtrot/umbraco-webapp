@@ -58,7 +58,7 @@ public class WeatherRefreshJob : IDistributedBackgroundJob
 
             foreach (var city in cityPages)
             {
-                if (Coordinates.TryParse(city.Latitude, city.Longitude, out var latitude, out var longitude))
+                if (CityCoordinates.TryGet(city, out var latitude, out var longitude))
                 {
                     cities.Add((latitude, longitude));
                 }

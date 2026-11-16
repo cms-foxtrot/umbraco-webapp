@@ -107,10 +107,44 @@ Gothenburg and Swedish Lapland are placeholder cards on the homepage until CityP
 
 City pages show the current weather from [Open-Meteo](https://open-meteo.com/). The API is free and needs no API key.
 
-1. Add two properties to the **CityPage** Document Type: **Latitude** (alias `latitude`) and **Longitude** (alias `longitude`), both **Textstring**, not varying by culture. On a new database you can instead import the updated `CityPage` export, which already contains them.
-2. On each CityPage, enter the coordinates in decimal degrees, for example Stockholm `59.3293` / `18.0686`, Gothenburg `57.7089` / `11.9746` and Swedish Lapland (Kiruna) `67.8558` / `20.2253`. Then **Save and publish**.
+Each CityPage has a **Location** property that uses the **Coordinate Picker**, our custom property editor (see below). Set it on every city:
+
+1. Open the CityPage in **Content** and scroll to **Location**.
+2. Type the place name, for example `Göteborg`, click **Find** and choose the right result. Latitude and longitude are filled in for you. You can also type them yourself, for example Stockholm `59.3293` / `18.0686`, Gothenburg `57.7089` / `11.9746` and Swedish Lapland (Kiruna) `67.8558` / `20.2253`.
+3. Check **Show on map ↗** if you are unsure, then **Save and publish**. Location is shared across languages, so it only needs to be set once.
 
 The weather is cached for two hours. A background job (`Weather/WeatherRefreshJob.cs`) refreshes it for all published cities every 30 minutes. Pages without coordinates simply show no weather box.
+
+The older **Latitude** and **Longitude** text fields still work: when Location is empty, the weather uses them instead. Once every city has a Location, they can be removed from CityPage.
+
+### 9. Coordinate Picker (custom property editor)
+
+The Coordinate Picker (FOX-19) is a backoffice property editor in `wwwroot/App_Plugins/CoordinatePicker/`:
+
+- `umbraco-package.json` registers it as a property editor UI (`Fox.PropertyEditorUi.CoordinatePicker`) on top of Umbraco's plain string editor.
+- `coordinate-picker.js` is the editor itself, a web component built with Lit from the backoffice. No npm or build step is needed.
+
+It saves one text value, `latitude,longitude` with dots, for example `59.3293,18.0686`. The place search uses the free [Open-Meteo geocoding API](https://open-meteo.com/en/docs/geocoding-api), no API key needed. Values outside −90…90 / −180…180, or only one of the two numbers, block publishing. A draft can still be saved with them, so fix the red message before you publish.
+
+You do not need to set anything up. When the site starts, `Weather/CoordinatePickerSetupHandler.cs` creates the **Coordinate Picker** data type and adds **Location** to CityPage if they are missing. Existing data types and properties are never changed.
+
+To use the picker on another Document Type, add a property and choose the **Coordinate Picker** data type. In C#, read the value with `Coordinates.TryParseLocation(...)`.
+
+### Tests
+
+Unit tests for the coordinate parsing are in `umbraco-webapp.Tests`. Run them with:
+
+```powershell
+dotnet test umbraco-webapp.Tests
+```
+
+If Visual Studio is running the site, stop it first, because the running site locks the build output.
+
+The Coordinate Picker's JavaScript tests use Node's built-in test runner (Node 22 or later, no npm install):
+
+```powershell
+node --test "umbraco-webapp.Tests/js/*.test.mjs"
+```
 
 ## Working with Git
 

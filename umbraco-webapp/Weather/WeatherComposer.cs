@@ -1,4 +1,5 @@
 using Umbraco.Cms.Core.Composing;
+using Umbraco.Cms.Core.Notifications;
 using Umbraco.Cms.Infrastructure.BackgroundJobs;
 
 namespace umbraco_webapp.Weather;
@@ -18,5 +19,7 @@ public class WeatherComposer : IComposer
         builder.Services.AddSingleton<IWeatherService, WeatherService>();
 
         builder.Services.AddSingleton<IDistributedBackgroundJob, WeatherRefreshJob>();
+
+        builder.AddNotificationAsyncHandler<UmbracoApplicationStartedNotification, CoordinatePickerSetupHandler>();
     }
 }

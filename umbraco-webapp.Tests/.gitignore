@@ -1,0 +1,3 @@
+# Copied in by Umbraco's build targets (through the reference to the web project). Not needed in tests.
+appsettings-schema*.json
+umbraco-package-schema.json

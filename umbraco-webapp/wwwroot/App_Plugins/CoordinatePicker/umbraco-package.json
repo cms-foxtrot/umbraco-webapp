@@ -1,0 +1,20 @@
+{
+  "$schema": "../../../umbraco-package-schema.json",
+  "name": "Explore Sweden Coordinate Picker",
+  "version": "1.0.0",
+  "extensions": [
+    {
+      "type": "propertyEditorUi",
+      "alias": "Fox.PropertyEditorUi.CoordinatePicker",
+      "name": "Coordinate Picker",
+      "element": "/App_Plugins/CoordinatePicker/coordinate-picker.js",
+      "elementName": "fox-coordinate-picker",
+      "meta": {
+        "label": "Coordinate Picker",
+        "icon": "icon-map-location",
+        "group": "pickers",
+        "propertyEditorSchemaAlias": "Umbraco.Plain.String"
+      }
+    }
+  ]
+}
