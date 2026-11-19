@@ -9,6 +9,8 @@
 
   <ItemGroup>
     <PackageReference Include="Umbraco.Cms" />
+    <!-- Only needed to create EF Core migrations with dotnet ef (FOX-21); not shipped with the site. -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
   </ItemGroup>
 
   <PropertyGroup>
