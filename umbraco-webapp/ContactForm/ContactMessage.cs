@@ -20,4 +20,14 @@ public class ContactMessage
     public required string Culture { get; set; }
 
     public DateTime CreatedUtc { get; set; }
+
+    /// <summary>Creates the row to save from a validated form, without the extra spaces visitors often type.</summary>
+    public static ContactMessage Create(ContactFormModel form, string culture, DateTime createdUtc) => new()
+    {
+        Name = (form.Name ?? string.Empty).Trim(),
+        Email = (form.Email ?? string.Empty).Trim(),
+        Message = (form.Message ?? string.Empty).Trim(),
+        Culture = culture,
+        CreatedUtc = createdUtc
+    };
 }
