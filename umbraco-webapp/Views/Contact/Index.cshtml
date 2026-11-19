@@ -1,0 +1,65 @@
+@model umbraco_webapp.Models.ContactViewModel
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    ViewData["Title"] = Text["Contact.PageTitle"];
+    ViewData["Description"] = Text["Contact.Description"];
+
+    bool HasError(string field) =>
+        ViewData.ModelState[$"Form.{field}"]?.ValidationState == Microsoft.AspNetCore.Mvc.ModelBinding.ModelValidationState.Invalid;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="/css/fox21-contact.css" />
+}
+
+<section class="contact-page container">
+
+    <span class="eyebrow">@Text["Contact.Eyebrow"]</span>
+
+    @if (Model.Sent)
+    {
+        <h1>@Text["Contact.ThankYouHeading"]</h1>
+        <p class="contact-intro" role="status">@Text["Contact.ThankYouText"]</p>
+        <a class="contact-button" href="@Model.FormUrl">@Text["Contact.SendAnother"]</a>
+    }
+    else
+    {
+        <h1>@Text["Contact.Heading"]</h1>
+        <p class="contact-intro">@Text["Contact.Intro"]</p>
+
+        <form class="contact-form" action="@Model.FormUrl" method="post" asp-antiforgery="true" novalidate>
+
+            <div class="contact-field">
+                <label asp-for="Form.Name">@Text["Contact.Name"]</label>
+                <input asp-for="Form.Name" autocomplete="name" maxlength="@umbraco_webapp.ContactForm.ContactMessage.NameMaxLength" />
+                @if (HasError("Name"))
+                {
+                    <p class="contact-error">@Text["Contact.NameError"]</p>
+                }
+            </div>
+
+            <div class="contact-field">
+                <label asp-for="Form.Email">@Text["Contact.Email"]</label>
+                <input asp-for="Form.Email" type="email" autocomplete="email" maxlength="@umbraco_webapp.ContactForm.ContactMessage.EmailMaxLength" />
+                @if (HasError("Email"))
+                {
+                    <p class="contact-error">@Text["Contact.EmailError"]</p>
+                }
+            </div>
+
+            <div class="contact-field">
+                <label asp-for="Form.Message">@Text["Contact.Message"]</label>
+                <textarea asp-for="Form.Message" rows="6" maxlength="@umbraco_webapp.ContactForm.ContactMessage.MessageMaxLength"></textarea>
+                @if (HasError("Message"))
+                {
+                    <p class="contact-error">@Text["Contact.MessageError"]</p>
+                }
+            </div>
+
+            <button type="submit" class="contact-button">@Text["Contact.Send"]</button>
+        </form>
+    }
+
+</section>
