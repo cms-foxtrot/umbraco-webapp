@@ -24,7 +24,7 @@ Group project by team **FOXTROT** in the course *CMS-utveckling* at Nackademin.
 | CMS | Umbraco 18.2.1 |
 | Backend | C#, ASP.NET Core MVC, .NET 10 |
 | Frontend | Razor views, HTML, CSS, JavaScript, Lit (Backoffice editor) |
-| Database | SQLite (local development) |
+| Database | SQLite (local development), Entity Framework Core (contact messages) |
 | External API | [Open-Meteo](https://open-meteo.com/) weather and geocoding (free, no API key) |
 | Tests | xUnit, Node test runner |
 | Tools | Visual Studio 2026, Git, GitHub, Jira |
@@ -182,13 +182,14 @@ node --test "umbraco-webapp.Tests/js/*.test.mjs"
 
 ## Architecture
 
-The site is a single ASP.NET Core application with Umbraco (a monolith). Umbraco routes each URL to a published content page and renders the template with the same name as its Document Type. The search page is a normal MVC controller.
+The site is a single ASP.NET Core application with Umbraco (a monolith). Umbraco routes each URL to a published content page and renders the template with the same name as its Document Type. The search page and the contact page are normal MVC controllers.
 
 ### Project structure
 
 ```text
 umbraco-webapp/
-├── Controllers/        SearchController: GET /search, searches published cities and attractions
+├── ContactForm/        EF Core: contact messages, DbContext and migrations (table foxContactMessage)
+├── Controllers/        SearchController (GET /search) and ContactController (/contact, /sv/contact)
 ├── Localization/       English/Swedish interface texts, created as dictionary items on startup
 ├── Models/             View models for search, cards, hero, breadcrumbs and navigation
 ├── ViewComponents/     SiteNavigation (header and footer menu) and CityWeather (weather box)
@@ -212,12 +213,12 @@ docs/                   Responsive testing report and design notes
 
 | Document Type | Alias | Main properties | Children |
 |---|---|---|---|
-| HomePage | `homePage` | `pageTitle`, `introduction`, `heroImage` | CityPage |
+| HomePage | `homePage` | `pageTitle`, `introduction`, `heroImage`, `content` | CityPage |
 | CityPage | `cityPage` | `cityTitle`, `cityDescription`, `cityImage`, `highlights`, `contentBlocks`, `location` | AttractionPage |
 | AttractionPage | `attractionPage` | `attractionTitle`, `description`, `image`, `location`, `contentBlocks` | none |
 | Text Section, Image With Text, Quote Block | element types | used as blocks in `contentBlocks` | – |
 
-Text properties vary by culture (English and Swedish). Images and coordinates are shared between the languages.
+Text properties vary by culture (English and Swedish). Images and the city coordinates (`location` on CityPage) are shared between the languages. On AttractionPage, `location` is a translated text, not coordinates.
 
 ### Key features in code
 
@@ -228,6 +229,7 @@ Text properties vary by culture (English and Swedish). Images and coordinates ar
 | Weather | `WeatherService` calls Open-Meteo through `IHttpClientFactory` and caches the result for two hours. `WeatherRefreshJob` (an Umbraco `IDistributedBackgroundJob`) refreshes all cities every 30 minutes. |
 | Navigation | `SiteNavigationViewComponent` builds the menu from the published city pages below the homepage. |
 | Coordinate Picker | A Lit web component registered in `umbraco-package.json`. `CoordinatePickerSetupHandler` creates its data type on startup. |
+| Contact form | `ContactController` validates `ContactFormModel` and saves the message with EF Core (`AddUmbracoDbContext`, same database as Umbraco). `ContactMessageMigrationHandler` applies the migrations on startup. |
 
 ## Working with Git
 
