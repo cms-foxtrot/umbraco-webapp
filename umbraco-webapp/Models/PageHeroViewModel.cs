@@ -8,5 +8,8 @@ public class PageHeroViewModel
 
     public string? ImageUrl { get; init; }
 
+    /// <summary>Optional srcset, so phones download a smaller hero image.</summary>
+    public string? ImageSrcSet { get; init; }
+
     public IReadOnlyList<BreadcrumbItem> Breadcrumbs { get; init; } = [];
 }
