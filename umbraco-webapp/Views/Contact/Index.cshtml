@@ -1,0 +1,39 @@
+﻿@model umbraco_webapp.Models.ContactFormModel
+
+<h2>Contact Us</h2>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+<form asp-controller="Contact" asp-action="Index" method="post">
+
+    @Html.AntiForgeryToken()
+
+    <div>
+        <label asp-for="Name">Name</label>
+        <input asp-for="Name" />
+        <span asp-validation-for="Name" style="color:red"></span>
+    </div>
+
+    <div>
+        <label asp-for="Email">Email</label>
+        <input asp-for="Email" />
+        <span asp-validation-for="Email" style="color:red"></span>
+    </div>
+     
+    <div>
+        <label asp-for="Message">Message</label>
+        <textarea asp-for="Message"></textarea>
+        <span asp-validation-for="Message" style="color:red"></span>
+    </div> 
+
+    <button type="submit">Send</button>
+
+</form>
+   @section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+   } 
