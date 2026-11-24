@@ -164,9 +164,32 @@ You do not need to set anything up. When the site starts, `Weather/CoordinatePic
 
 To use the picker on another Document Type, add a property and choose the **Coordinate Picker** data type. In C#, read the value with `Coordinates.TryParseLocation(...)`.
 
+### 10. Contact form messages (EF Core)
+
+Messages sent through the contact form are stored in the `foxContactMessage` table with Entity Framework Core (FOX-21). The table is in the same database as Umbraco and has the columns `Id`, `Name`, `Email`, `Message`, `Culture` (`en-US` or `sv-SE`) and `CreatedUtc`.
+
+You do not need to set anything up. When the site starts, `ContactForm/ContactMessageMigrationHandler.cs` applies the EF Core migrations from `ContactForm/Migrations/` and creates the table if it is missing.
+
+A simple form for testing is at `https://localhost:44324/en/contact` and `/sv/contact`. It checks that name, email and message are filled in, saves the message and shows a thank-you text.
+
+**Using it from another form (FOX-18):** bind the form to `ContactFormModel`, check `ModelState.IsValid` and call the service:
+
+```csharp
+await _contactMessageService.SaveAsync(form, culture, cancellationToken);
+```
+
+`IContactMessageService` is registered in `ContactForm/ContactFormComposer.cs`. See `Controllers/ContactController.cs` for a complete example.
+
+**Changing the table:** edit `ContactMessage` or `ContactDbContext`, then create a new migration from the repository root and commit the files it creates:
+
+```powershell
+dotnet tool restore
+dotnet ef migrations add <ShortDescription> --project umbraco-webapp/umbraco-webapp.csproj --context ContactDbContext --output-dir ContactForm/Migrations
+```
+
 ### Tests
 
-Unit tests for the coordinate parsing are in `umbraco-webapp.Tests`. Run them with:
+Unit tests for the coordinate parsing and the contact form are in `umbraco-webapp.Tests`. Run them with:
 
 ```powershell
 dotnet test umbraco-webapp.Tests
