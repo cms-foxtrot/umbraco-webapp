@@ -4,3 +4,6 @@
 **/umbraco/Logs/
 **/umbraco/Data/
 **/umbraco/Temp/
+
+# Local SQLite file that 'dotnet ef' can create through ContactDbContextDesignFactory (FOX-21)
+contact-design.db

@@ -270,6 +270,8 @@ Before committing, run `git status` and check what you are adding.
 - **`umbraco/models/*.generated.cs`** are rewritten by Models Builder whenever a Document Type is saved, often with only comment or line-ending changes. Commit them only when you changed a Document Type on purpose. Otherwise run `git restore umbraco-webapp/umbraco/models`.
 - **When you create or change a Document Type**, export it (**Settings → Document Types → `...` → Export**) to `umbraco-webapp/UmbracoExports/` and commit the `.udt` file, so the rest of the team can import it.
 
+**Never push directly to `main`.** The full Git rules (branch and commit names, Pull Requests, reviews, merge conflicts) are in [CONTRIBUTING.md](CONTRIBUTING.md). New Pull Requests get a checklist from `.github/pull_request_template.md`.
+
 ## Team workflow
 
 We plan and follow the work in **Jira** (project FOX) with four sprints:
