@@ -24,7 +24,8 @@
 {
     Eyebrow = Text["Attraction.Eyebrow"],
     Title = title,
-    ImageUrl = Model.Image?.MediaUrl(),
+    ImageUrl = Model.Image.Resized(1600),
+    ImageSrcSet = Model.Image.SrcSet(ImageUrls.HeroWidths),
     Breadcrumbs = city == null
         ? [new(Text["Nav.Home"], home.Url()), new(title)]
         : [new(Text["Nav.Home"], home.Url()), new(cityTitle!, city.Url()), new(title)]

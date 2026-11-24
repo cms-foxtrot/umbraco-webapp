@@ -4,7 +4,7 @@
 
     @if (!string.IsNullOrEmpty(Model.ImageUrl))
     {
-        <img class="page-hero-image" src="@Model.ImageUrl" alt="@Model.Title" />
+        <img class="page-hero-image" src="@Model.ImageUrl" srcset="@Model.ImageSrcSet" sizes="100vw" alt="@Model.Title" fetchpriority="high" />
     }
 
     <div class="page-hero-overlay"></div>

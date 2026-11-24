@@ -77,6 +77,8 @@
 }
 
 .search-summary {
+    /* An h2 for the heading order (FOX-27), styled like the body text. */
+    font: inherit;
     color: var(--muted);
     margin-bottom: 30px;
 }

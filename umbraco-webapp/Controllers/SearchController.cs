@@ -96,7 +96,7 @@ public class SearchController : Controller
                 candidate.Type,
                 candidate.Url,
                 CreateExcerpt(candidate.Description, terms),
-                candidate.Image?.GetCropUrl(width: 640, height: 420)))
+                candidate.Image.Resized(640, 420)))
             .ToList();
     }
 

@@ -1,12 +1,11 @@
 ﻿
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
-
 :root {
     --dark: #172b27;
     --green: #315c4b;
     --cream: #f7f6f1;
     --white: #ffffff;
-    --muted: #727a76;
+    /* Darker than the original #727a76, so grey text meets WCAG AA contrast (4.5:1) on cream and white (FOX-27). */
+    --muted: #69716d;
 }
 
 * {
