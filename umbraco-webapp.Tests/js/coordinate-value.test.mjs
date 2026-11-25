@@ -1,4 +1,4 @@
-// Tests for the Coordinate Picker's stored value. Run with: node --test umbraco-webapp.Tests/js
+// Tests for the Coordinate Picker's stored value. Run with: node --test "umbraco-webapp.Tests/js/*.test.mjs"
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { toStoredValue, fromStoredValue } from "../../umbraco-webapp/wwwroot/App_Plugins/CoordinatePicker/coordinate-value.js";

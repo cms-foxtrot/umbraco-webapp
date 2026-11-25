@@ -18,6 +18,7 @@ namespace umbraco_webapp.ViewComponents;
 public class SiteNavigationViewComponent : ViewComponent
 {
     private const string SearchSegment = "search";
+    private const string ContactSegment = "contact";
 
     private readonly IPublishedContentQuery _contentQuery;
     private readonly IUmbracoContextAccessor _umbracoContextAccessor;
@@ -43,8 +44,9 @@ public class SiteNavigationViewComponent : ViewComponent
             ? umbracoContext.PublishedRequest?.PublishedContent
             : null;
         var currentPath = current?.Path.Split(',') ?? [];
-        var isSearch = current == null && HttpContext.Request.Path.Value?.TrimEnd('/')
-            .EndsWith("/" + SearchSegment, StringComparison.OrdinalIgnoreCase) == true;
+        var isSearch = current == null && IsPage(SearchSegment);
+        var isContact = current == null && IsPage(ContactSegment);
+        var pageSegment = isSearch ? SearchSegment : isContact ? ContactSegment : null;
 
         var destinations = home?.Children<CityPage>()?
             .Select(city => CreateItem(
@@ -60,8 +62,9 @@ public class SiteNavigationViewComponent : ViewComponent
                 ? new NavigationItem(_text["Nav.Home"], "/", false, false)
                 : new NavigationItem(_text["Nav.Home"], home.Url(), current?.Id == home.Id, current?.Id == home.Id),
             Destinations = destinations,
-            Search = new NavigationItem(_text["Nav.Search"], SearchUrl(home, _text.Culture), isSearch, isSearch),
-            Languages = home == null ? [] : await GetLanguagesAsync(home, current, isSearch)
+            Search = new NavigationItem(_text["Nav.Search"], PageUrl(home, _text.Culture, SearchSegment), isSearch, isSearch),
+            Contact = new NavigationItem(_text["Nav.Contact"], PageUrl(home, _text.Culture, ContactSegment), isContact, isContact),
+            Languages = home == null ? [] : await GetLanguagesAsync(home, current, pageSegment)
         };
 
         return View(view, model);
@@ -73,7 +76,7 @@ public class SiteNavigationViewComponent : ViewComponent
 
     // Links to the same page in each language. Falls back to that language's homepage
     // when the current page is not published in it.
-    private async Task<IReadOnlyList<LanguageLink>> GetLanguagesAsync(HomePage home, IPublishedContent? current, bool isSearch)
+    private async Task<IReadOnlyList<LanguageLink>> GetLanguagesAsync(HomePage home, IPublishedContent? current, string? pageSegment)
     {
         var languages = (await _languageService.GetAllAsync())
             .Where(language => home.Cultures.ContainsKey(language.IsoCode))
@@ -84,13 +87,13 @@ public class SiteNavigationViewComponent : ViewComponent
             return [];
         }
 
-        var query = HttpContext.Request.Query["q"].ToString();
+        var query = pageSegment == SearchSegment ? HttpContext.Request.Query["q"].ToString() : string.Empty;
 
         return languages
             .Select(language =>
             {
-                var url = isSearch
-                    ? SearchUrl(home, language.IsoCode) + (query.Length > 0 ? "?q=" + Uri.EscapeDataString(query) : string.Empty)
+                var url = pageSegment != null
+                    ? PageUrl(home, language.IsoCode, pageSegment) + (query.Length > 0 ? "?q=" + Uri.EscapeDataString(query) : string.Empty)
                     : current != null && current.Cultures.ContainsKey(language.IsoCode)
                         ? current.Url(culture: language.IsoCode)
                         : home.Url(culture: language.IsoCode);
@@ -106,10 +109,13 @@ public class SiteNavigationViewComponent : ViewComponent
             .ToList();
     }
 
-    // The search page sits next to the homepage of each language: "/search", "/sv/search".
-    private static string SearchUrl(HomePage? home, string culture)
+    private bool IsPage(string segment) =>
+        HttpContext.Request.Path.Value?.TrimEnd('/').EndsWith("/" + segment, StringComparison.OrdinalIgnoreCase) == true;
+
+    // The search and contact pages sit next to the homepage of each language: "/search", "/sv/contact".
+    private static string PageUrl(HomePage? home, string culture, string segment)
     {
         var homeUrl = home?.Url(culture: culture) ?? "/";
-        return (homeUrl.StartsWith('/') ? homeUrl.TrimEnd('/') : string.Empty) + "/" + SearchSegment;
+        return (homeUrl.StartsWith('/') ? homeUrl.TrimEnd('/') : string.Empty) + "/" + segment;
     }
 }
