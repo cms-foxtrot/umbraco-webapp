@@ -15,6 +15,7 @@ public static class SiteTexts
         ("Site.SkipToContent", "Skip to content", "Hoppa till innehållet"),
         ("Nav.Home", "Home", "Hem"),
         ("Nav.Search", "Search", "Sök"),
+        ("Nav.Contact", "Contact", "Kontakt"),
         ("Nav.ExploreDestinations", "Explore destinations ↗", "Utforska resmål ↗"),
         ("Nav.Menu", "Menu", "Meny"),
         ("Nav.Language", "Language", "Språk"),

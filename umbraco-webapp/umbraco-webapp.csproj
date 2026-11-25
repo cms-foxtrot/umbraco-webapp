@@ -11,6 +11,9 @@
     <PackageReference Include="Umbraco.Cms" />
     <!-- Only needed to create EF Core migrations with dotnet ef (FOX-21); not shipped with the site. -->
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
+    <!-- Used by Umbraco. Newer versions than Umbraco asks for, because of known vulnerabilities. -->
+    <PackageReference Include="MessagePack" />
+    <PackageReference Include="System.Security.Cryptography.Pkcs" />
   </ItemGroup>
 
   <PropertyGroup>

@@ -87,6 +87,7 @@ a.footer-logo {
         font-size: 14px;
         font-weight: 500;
         padding: 6px 0;
+        white-space: nowrap;
     }
 
         .nav-links a:hover,
@@ -459,7 +460,8 @@ footer {
 
 /* MOBILE */
 
-@media (max-width: 900px) {
+/* The full menu (three cities, search and contact) needs about 1260px on one line. */
+@media (max-width: 1260px) {
     .nav-toggle {
         display: inline-flex;
     }
@@ -498,7 +500,9 @@ footer {
                 box-shadow: none;
                 font-weight: 700;
             }
+}
 
+@media (max-width: 900px) {
     .destination-grid {
         grid-template-columns: repeat(2, 1fr);
     }
