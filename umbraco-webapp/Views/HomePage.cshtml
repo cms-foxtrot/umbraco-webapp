@@ -33,7 +33,10 @@
     @if (heroImage != null)
     {
         <img class="hero-image"
-             src="@heroImage.MediaUrl()"
+             src="@heroImage.Resized(1600)"
+             srcset="@heroImage.SrcSet(ImageUrls.HeroWidths)"
+             sizes="100vw"
+             fetchpriority="high"
              alt="@Text["Home.HeroImageAlt"]" />
     }
 
@@ -115,7 +118,7 @@
                 Label = $"{i + 1:00} / {Text["City.Eyebrow"]}",
                 Title = cityTitle,
                 Text = city.CityDescription,
-                ImageUrl = city.CityImage?.MediaUrl(),
+                ImageUrl = city.CityImage.Resized(900),
                 ImageClass = city.Name.ToLowerInvariant()
             })
         }

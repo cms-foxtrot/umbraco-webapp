@@ -15,6 +15,7 @@ public static class SiteTexts
         ("Site.SkipToContent", "Skip to content", "Hoppa till innehållet"),
         ("Nav.Home", "Home", "Hem"),
         ("Nav.Search", "Search", "Sök"),
+        ("Nav.Contact", "Contact", "Kontakt"),
         ("Nav.ExploreDestinations", "Explore destinations ↗", "Utforska resmål ↗"),
         ("Nav.Menu", "Menu", "Meny"),
         ("Nav.Language", "Language", "Språk"),
@@ -79,6 +80,23 @@ public static class SiteTexts
         ("Search.ResultCountOne", "1 result for", "1 resultat för"),
         ("Search.ResultCountMany", "{0} results for", "{0} resultat för"),
         ("Search.ViewPage", "View page ↗", "Visa sidan ↗"),
+
+        // Contact form (FOX-21)
+        ("Contact.PageTitle", "Contact us", "Kontakta oss"),
+        ("Contact.Description", "Send a message to the Explore Sweden team.", "Skicka ett meddelande till Explore Sweden-teamet."),
+        ("Contact.Eyebrow", "CONTACT", "KONTAKT"),
+        ("Contact.Heading", "Questions about your trip?", "Frågor om din resa?"),
+        ("Contact.Intro", "Send us a message and we will get back to you.", "Skicka ett meddelande så återkommer vi till dig."),
+        ("Contact.Name", "Name", "Namn"),
+        ("Contact.Email", "Email", "E-post"),
+        ("Contact.Message", "Message", "Meddelande"),
+        ("Contact.Send", "Send message", "Skicka meddelande"),
+        ("Contact.NameError", "Please enter your name (max 100 characters).", "Ange ditt namn (högst 100 tecken)."),
+        ("Contact.EmailError", "Please enter a valid email address.", "Ange en giltig e-postadress."),
+        ("Contact.MessageError", "Please write a message (max 4000 characters).", "Skriv ett meddelande (högst 4000 tecken)."),
+        ("Contact.ThankYouHeading", "Thank you for your message!", "Tack för ditt meddelande!"),
+        ("Contact.ThankYouText", "We have received it and will reply as soon as we can.", "Vi har tagit emot det och svarar så snart vi kan."),
+        ("Contact.SendAnother", "Send another message", "Skicka ett nytt meddelande"),
 
         // Weather on city pages
         ("Weather.Heading", "Weather now", "Vädret just nu"),

@@ -28,7 +28,8 @@
 {
     Eyebrow = Text["City.Eyebrow"],
     Title = title,
-    ImageUrl = Model.CityImage?.MediaUrl(),
+    ImageUrl = Model.CityImage.Resized(1600),
+    ImageSrcSet = Model.CityImage.SrcSet(ImageUrls.HeroWidths),
     Breadcrumbs = [new(Text["Nav.Home"], home.Url()), new(title)]
 })
 
@@ -93,7 +94,7 @@
                     Url = attraction.Url(),
                     Label = $"{i + 1:00} / {Text["Attraction.Eyebrow"]}",
                     Title = attractionTitle,
-                    ImageUrl = attraction.Image?.MediaUrl(),
+                    ImageUrl = attraction.Image.Resized(640, 420),
                     Subtitle = attraction.Location,
                     Text = attraction.Description,
                     LinkText = Text["Common.ReadMore"]

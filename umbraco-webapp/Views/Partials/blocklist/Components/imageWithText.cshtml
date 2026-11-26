@@ -11,7 +11,7 @@
 
     @if (image != null)
     {
-        <img class="image-with-text-image" src="@image.GetCropUrl(width: 900, height: 640)" alt="@heading" loading="lazy" />
+        <img class="image-with-text-image" src="@umbraco_webapp.Models.ImageUrls.Resized(image, 900, 640)" srcset="@umbraco_webapp.Models.ImageUrls.Resized(image, 480, 341) 480w, @umbraco_webapp.Models.ImageUrls.Resized(image, 900, 640) 900w" sizes="(max-width: 900px) 100vw, 50vw" alt="@heading" loading="lazy" />
     }
     else
     {

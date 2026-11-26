@@ -4,6 +4,42 @@ A bilingual tourism website about Sweden, built with **Umbraco 18** and **ASP.NE
 
 Group project by team **FOXTROT** in the course *CMS-utveckling* at Nackademin.
 
+## Till läraren
+
+**Webbplats:** https://explore-sweden-foxtrot.azurewebsites.net ([svenska](https://explore-sweden-foxtrot.azurewebsites.net/sv/) · [engelska](https://explore-sweden-foxtrot.azurewebsites.net/en/))
+
+Sajten ligger på Azures gratisnivå och vilar när ingen besöker den, så **första sidan kan ta upp till en minut att ladda**. Det går bra att titta på allt utan att installera något.
+
+### Snabb rundtur
+
+1. [Startsidan](https://explore-sweden-foxtrot.azurewebsites.net/sv/): tre resmål, kort och meny byggs från innehållet i Umbraco.
+2. [Göteborg](https://explore-sweden-foxtrot.azurewebsites.net/sv/goeteborg/): vädret just nu, höjdpunkter, innehållsblock och sevärdheter.
+3. [Liseberg](https://explore-sweden-foxtrot.azurewebsites.net/sv/goeteborg/liseberg/): en sevärdhet med tips och länk tillbaka till staden.
+4. [Sök efter "norrsken"](https://explore-sweden-foxtrot.azurewebsites.net/sv/search?q=norrsken): ger Svenska Lappland och Abisko.
+5. [Kontaktformuläret](https://explore-sweden-foxtrot.azurewebsites.net/sv/contact): prova att skicka det tomt och ifyllt.
+6. **EN | SV** i menyn byter till samma sida på det andra språket.
+
+### Var finns vad i koden?
+
+| Del | Var | Jira |
+|---|---|---|
+| Document Types (export) | [`UmbracoExports/`](umbraco-webapp/UmbracoExports) | FOX-12 |
+| Razor-mallar och layout | [`Views/`](umbraco-webapp/Views) | FOX-11, FOX-12 |
+| Komponenter och innehållsblock | [`Views/Partials/`](umbraco-webapp/Views/Partials) | FOX-13 |
+| Meny från innehållsträdet | [`SiteNavigationViewComponent`](umbraco-webapp/ViewComponents/SiteNavigationViewComponent.cs) | FOX-17 |
+| Två språk och ordbok | [`Localization/`](umbraco-webapp/Localization) | FOX-15 |
+| Sökning | [`SearchController`](umbraco-webapp/Controllers/SearchController.cs) | FOX-16 |
+| Externt API och bakgrundsjobb | [`Weather/`](umbraco-webapp/Weather) | FOX-20, FOX-22 |
+| Egen property editor | [`App_Plugins/CoordinatePicker/`](umbraco-webapp/wwwroot/App_Plugins/CoordinatePicker) | FOX-19 |
+| Kontaktformulär och EF Core | [`ContactForm/`](umbraco-webapp/ContactForm), [`ContactController`](umbraco-webapp/Controllers/ContactController.cs) | FOX-18, FOX-21 |
+| Automatiska tester | [`umbraco-webapp.Tests/`](umbraco-webapp.Tests) | FOX-19, FOX-21 |
+| Responsiv design, testrapport | [`docs/responsive-testing.md`](docs/responsive-testing.md) | FOX-14, FOX-25 |
+| Prestanda och tillgänglighet, testrapport | [`docs/performance-accessibility.md`](docs/performance-accessibility.md) | FOX-27 |
+| Git-regler | [`CONTRIBUTING.md`](CONTRIBUTING.md) | FOX-23 |
+| Publicering på Azure | [Published on Azure](#published-on-azure) | FOX-28 |
+
+Mer om gruppen finns under [Team](#team), om uppbyggnaden under [Architecture](#architecture) och om hur man startar projektet lokalt under [Local setup](#local-setup). Databasen och innehållet ligger inte i Git, så en ny lokal installation börjar utan sidor. Det färdiga innehållet syns på webbplatsen ovan. Tillgång till Umbraco Backoffice eller Jira ordnar vi gärna vid behov.
+
 ## Features
 
 - **Homepage** with a hero section and destination cards built from the published city pages
@@ -13,6 +49,7 @@ Group project by team **FOXTROT** in the course *CMS-utveckling* at Nackademin.
 - **English and Swedish** versions of every page, with an EN | SV language switcher
 - **Site search** (`/search`) across cities and attractions, including Swedish characters (å, ä, ö)
 - **Current weather** on city pages from the Open-Meteo API, refreshed by a background job
+- **Contact form** (`/contact`) in both languages; messages are stored in the database with EF Core
 - **Coordinate Picker**, a custom Backoffice property editor for a city's location
 - **Shared layout** with a navigation menu built from the content tree, a mobile menu and a footer
 - **Responsive design** for mobile, tablet and desktop
@@ -24,8 +61,9 @@ Group project by team **FOXTROT** in the course *CMS-utveckling* at Nackademin.
 | CMS | Umbraco 18.2.1 |
 | Backend | C#, ASP.NET Core MVC, .NET 10 |
 | Frontend | Razor views, HTML, CSS, JavaScript, Lit (Backoffice editor) |
-| Database | SQLite (local development), Entity Framework Core (contact messages) |
+| Database | SQLite, Entity Framework Core (contact messages) |
 | External API | [Open-Meteo](https://open-meteo.com/) weather and geocoding (free, no API key) |
+| Hosting | Azure App Service, free tier (F1) |
 | Tests | xUnit, Node test runner |
 | Tools | Visual Studio 2026, Git, GitHub, Jira |
 
@@ -164,9 +202,32 @@ You do not need to set anything up. When the site starts, `Weather/CoordinatePic
 
 To use the picker on another Document Type, add a property and choose the **Coordinate Picker** data type. In C#, read the value with `Coordinates.TryParseLocation(...)`.
 
+### 10. Contact form messages (EF Core)
+
+Messages sent through the contact form are stored in the `foxContactMessage` table with Entity Framework Core (FOX-21). The table is in the same database as Umbraco and has the columns `Id`, `Name`, `Email`, `Message`, `Culture` (`en-US` or `sv-SE`) and `CreatedUtc`.
+
+You do not need to set anything up. When the site starts, `ContactForm/ContactMessageMigrationHandler.cs` applies the EF Core migrations from `ContactForm/Migrations/` and creates the table if it is missing.
+
+A simple form for testing is at `https://localhost:44324/en/contact` and `/sv/contact`. It checks that name, email and message are filled in, saves the message and shows a thank-you text.
+
+**Using it from another form (FOX-18):** bind the form to `ContactFormModel`, check `ModelState.IsValid` and call the service:
+
+```csharp
+await _contactMessageService.SaveAsync(form, culture, cancellationToken);
+```
+
+`IContactMessageService` is registered in `ContactForm/ContactFormComposer.cs`. See `Controllers/ContactController.cs` for a complete example.
+
+**Changing the table:** edit `ContactMessage` or `ContactDbContext`, then create a new migration from the repository root and commit the files it creates:
+
+```powershell
+dotnet tool restore
+dotnet ef migrations add <ShortDescription> --project umbraco-webapp/umbraco-webapp.csproj --context ContactDbContext --output-dir ContactForm/Migrations
+```
+
 ### Tests
 
-Unit tests for the coordinate parsing are in `umbraco-webapp.Tests`. Run them with:
+Unit tests for the coordinate parsing and the contact form are in `umbraco-webapp.Tests`. Run them with:
 
 ```powershell
 dotnet test umbraco-webapp.Tests
@@ -231,6 +292,27 @@ Text properties vary by culture (English and Swedish). Images and the city coord
 | Coordinate Picker | A Lit web component registered in `umbraco-package.json`. `CoordinatePickerSetupHandler` creates its data type on startup. |
 | Contact form | `ContactController` validates `ContactFormModel` and saves the message with EF Core (`AddUmbracoDbContext`, same database as Umbraco). `ContactMessageMigrationHandler` applies the migrations on startup. |
 
+## Published on Azure
+
+The site runs at https://explore-sweden-foxtrot.azurewebsites.net on an **Azure for Students** subscription (FOX-28).
+
+| Resource | Value |
+|---|---|
+| Region | Sweden Central |
+| App Service plan | Windows, F1 (Free), 32-bit |
+| Runtime | .NET 10, `ASPNETCORE_ENVIRONMENT=Production`, HTTPS only |
+| Database | A copy of the SQLite database, stored with the site (`journal_mode=delete`) |
+
+It is published with:
+
+```powershell
+dotnet publish umbraco-webapp/umbraco-webapp.csproj -c Release -r win-x86 --self-contained false -o publish
+```
+
+The output is uploaded with zip deploy. The connection string and the site URL are app settings in Azure, not in Git. The database and media are copied separately, and **a new deploy must not overwrite the database on Azure**.
+
+Limits of the free tier: 60 CPU minutes per day, the site goes to sleep without visitors (slow first page), and the weather job only runs while the site is awake. SQLite works for this course project, but a real production site should use a database server such as Azure SQL.
+
 ## Working with Git
 
 Create a branch for each Jira task and open a Pull Request into `main`:
@@ -247,6 +329,8 @@ Before committing, run `git status` and check what you are adding.
 - **`umbraco/models/*.generated.cs`** are rewritten by Models Builder whenever a Document Type is saved, often with only comment or line-ending changes. Commit them only when you changed a Document Type on purpose. Otherwise run `git restore umbraco-webapp/umbraco/models`.
 - **When you create or change a Document Type**, export it (**Settings → Document Types → `...` → Export**) to `umbraco-webapp/UmbracoExports/` and commit the `.udt` file, so the rest of the team can import it.
 
+**Never push directly to `main`.** The full Git rules (branch and commit names, Pull Requests, reviews, merge conflicts) are in [CONTRIBUTING.md](CONTRIBUTING.md). New Pull Requests get a checklist from `.github/pull_request_template.md`.
+
 ## Team workflow
 
 We plan and follow the work in **Jira** (project FOX) with four sprints:
@@ -261,7 +345,7 @@ We plan and follow the work in **Jira** (project FOX) with four sprints:
 How we work:
 
 1. Every Jira task has its own branch named after the task, for example `feature/FOX-16-search`, and the commits mention the task key (`feat(FOX-16): …`).
-2. Changes go to `main` only through a Pull Request. Another team member reviews it before it is merged.
+2. Changes go to `main` only through a Pull Request. The rule is that another team member reviews it before it is merged; reviews on GitHub were introduced in Sprint 4.
 3. The Jira status follows the work: **Att göra** → **Pågående** → **Under granskning** (Pull Request open) → **Klart** (merged and working).
 4. A task is done when it is merged to `main`, works locally for the whole team and new content exists in both English and Swedish.
 5. We discuss progress and blockers in our Discord group and in short meetings at the start of each sprint.

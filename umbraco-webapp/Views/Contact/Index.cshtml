@@ -1,134 +1,65 @@
-﻿@model umbraco_webapp.Models.ContactFormModel
+@model umbraco_webapp.Models.ContactViewModel
 
 @{
-    ViewData["Title"] = "Contact Us";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    ViewData["Title"] = Text["Contact.PageTitle"];
+    ViewData["Description"] = Text["Contact.Description"];
+
+    bool HasError(string field) =>
+        ViewData.ModelState[$"Form.{field}"]?.ValidationState == Microsoft.AspNetCore.Mvc.ModelBinding.ModelValidationState.Invalid;
 }
 
-<style>
-    .contact-wrapper {
-        max-width: 600px;
-        margin: 40px auto;
-        padding: 28px;
-        background-color: #ffffff;
-        border: 1px solid #e5e7eb;
-        border-radius: 12px;
-        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
-        font-family: Arial, sans-serif;
-    }
+@section Styles {
+    <link rel="stylesheet" href="/css/fox21-contact.css" />
+}
 
-    .contact-header h1 {
-        margin: 0 0 8px 0;
-        font-size: 28px;
-        color: #111827;
-    }
+<section class="contact-page container">
 
-    .contact-header p {
-        margin: 0 0 24px 0;
-        color: #6b7280;
-        font-size: 15px;
-    }
+    <span class="eyebrow">@Text["Contact.Eyebrow"]</span>
 
-    .alert-success-box {
-        padding: 12px 16px;
-        margin-bottom: 20px;
-        border-radius: 8px;
-        background-color: #ecfdf5;
-        color: #065f46;
-        border: 1px solid #a7f3d0;
-        font-size: 14px;
-    }
-
-    .form-group {
-        margin-bottom: 18px;
-    }
-
-    .form-label {
-        display: block;
-        margin-bottom: 6px;
-        font-weight: 600;
-        color: #374151;
-        font-size: 14px;
-    }
-
-    .form-control-custom {
-        width: 100%;
-        padding: 10px 12px;
-        border: 1px solid #cbd5e1;
-        border-radius: 8px;
-        font-size: 15px;
-        box-sizing: border-box;
-        transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-        .form-control-custom:focus {
-            outline: none;
-            border-color: #2563eb;
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
-        }
-
-    textarea.form-control-custom {
-        min-height: 120px;
-        resize: vertical;
-    }
-
-    .validation-error {
-        display: block;
-        margin-top: 6px;
-        color: #dc2626;
-        font-size: 13px;
-    }
-
-    .btn-submit {
-        background-color: #2563eb;
-        color: #ffffff;
-        border: none;
-        padding: 11px 22px;
-        border-radius: 8px;
-        font-size: 15px;
-        font-weight: 600;
-        cursor: pointer;
-        transition: background-color 0.2s;
-    }
-
-        .btn-submit:hover {
-            background-color: #1d4ed8;
-        }
-</style>
-
-<div class="contact-wrapper">
-    <div class="contact-header">
-        <h1>Contact Us</h1>
-        <p>Have a question or feedback? Send us a message and we will get back to you.</p>
-    </div>
-
-    @if (TempData["SuccessMessage"] != null)
+    @if (Model.Sent)
     {
-        <div class="alert-success-box">
-            @TempData["SuccessMessage"]
-        </div>
+        <h1>@Text["Contact.ThankYouHeading"]</h1>
+        <p class="contact-intro" role="status">@Text["Contact.ThankYouText"]</p>
+        <a class="contact-button" href="@Model.FormUrl">@Text["Contact.SendAnother"]</a>
+    }
+    else
+    {
+        <h1>@Text["Contact.Heading"]</h1>
+        <p class="contact-intro">@Text["Contact.Intro"]</p>
+
+        <form class="contact-form" action="@Model.FormUrl" method="post" asp-antiforgery="true" novalidate>
+
+            <div class="contact-field">
+                <label asp-for="Form.Name">@Text["Contact.Name"]</label>
+                <input asp-for="Form.Name" autocomplete="name" maxlength="@umbraco_webapp.ContactForm.ContactMessage.NameMaxLength" />
+                @if (HasError("Name"))
+                {
+                    <p class="contact-error">@Text["Contact.NameError"]</p>
+                }
+            </div>
+
+            <div class="contact-field">
+                <label asp-for="Form.Email">@Text["Contact.Email"]</label>
+                <input asp-for="Form.Email" type="email" autocomplete="email" maxlength="@umbraco_webapp.ContactForm.ContactMessage.EmailMaxLength" />
+                @if (HasError("Email"))
+                {
+                    <p class="contact-error">@Text["Contact.EmailError"]</p>
+                }
+            </div>
+
+            <div class="contact-field">
+                <label asp-for="Form.Message">@Text["Contact.Message"]</label>
+                <textarea asp-for="Form.Message" rows="6" maxlength="@umbraco_webapp.ContactForm.ContactMessage.MessageMaxLength"></textarea>
+                @if (HasError("Message"))
+                {
+                    <p class="contact-error">@Text["Contact.MessageError"]</p>
+                }
+            </div>
+
+            <button type="submit" class="contact-button">@Text["Contact.Send"]</button>
+        </form>
     }
 
-    <form asp-action="Index" asp-controller="Contact" method="post">
-        @Html.AntiForgeryToken()
-
-        <div class="form-group">
-            <label asp-for="Name" class="form-label">Name</label>
-            <input asp-for="Name" class="form-control-custom" placeholder="Enter your name" />
-            <span asp-validation-for="Name" class="validation-error"></span>
-        </div>
-
-        <div class="form-group">
-            <label asp-for="Email" class="form-label">Email</label>
-            <input asp-for="Email" class="form-control-custom" placeholder="name@example.com" />
-            <span asp-validation-for="Email" class="validation-error"></span>
-        </div>
-
-        <div class="form-group">
-            <label asp-for="Message" class="form-label">Message</label>
-            <textarea asp-for="Message" class="form-control-custom" placeholder="Write your message here..."></textarea>
-            <span asp-validation-for="Message" class="validation-error"></span>
-        </div>
-
-        <button type="submit" class="btn-submit">Send</button>
-    </form>
-</div>
+</section>
