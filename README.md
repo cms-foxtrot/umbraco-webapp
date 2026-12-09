@@ -4,20 +4,30 @@ A bilingual tourism website about Sweden, built with **Umbraco 18** and **ASP.NE
 
 Group project by team **FOXTROT** in the course *CMS-utveckling* at Nackademin.
 
-## Till läraren
+## Demo
 
-**Webbplats:** https://explore-sweden-foxtrot.azurewebsites.net ([svenska](https://explore-sweden-foxtrot.azurewebsites.net/sv/) · [engelska](https://explore-sweden-foxtrot.azurewebsites.net/en/))
+**Prova sajten:** https://cms-foxtrot.github.io/umbraco-webapp/ ([svenska](https://cms-foxtrot.github.io/umbraco-webapp/sv/) · [engelska](https://cms-foxtrot.github.io/umbraco-webapp/en/))
 
-Sajten ligger på Azures gratisnivå och vilar när ingen besöker den, så **första sidan kan ta upp till en minut att ladda**. Det går bra att titta på allt utan att installera något.
+Demon är en **statisk kopia** av webbplatsen på GitHub Pages, så den laddas direkt och kostar ingenting. Alla sidor, båda språken, menyn, bilderna och vädret (som det var när kopian gjordes) fungerar. Sökningen visar ett färdigt exempel och kontaktformuläret skickar inget, eftersom de behöver .NET-servern. Hela Umbraco-sajten startar du lokalt enligt [Local setup](#local-setup).
 
 ### Snabb rundtur
 
-1. [Startsidan](https://explore-sweden-foxtrot.azurewebsites.net/sv/): tre resmål, kort och meny byggs från innehållet i Umbraco.
-2. [Göteborg](https://explore-sweden-foxtrot.azurewebsites.net/sv/goeteborg/): vädret just nu, höjdpunkter, innehållsblock och sevärdheter.
-3. [Liseberg](https://explore-sweden-foxtrot.azurewebsites.net/sv/goeteborg/liseberg/): en sevärdhet med tips och länk tillbaka till staden.
-4. [Sök efter "norrsken"](https://explore-sweden-foxtrot.azurewebsites.net/sv/search?q=norrsken): ger Svenska Lappland och Abisko.
-5. [Kontaktformuläret](https://explore-sweden-foxtrot.azurewebsites.net/sv/contact): prova att skicka det tomt och ifyllt.
+1. [Startsidan](https://cms-foxtrot.github.io/umbraco-webapp/sv/): tre resmål. Korten och menyn byggs från innehållet i Umbraco.
+2. [Göteborg](https://cms-foxtrot.github.io/umbraco-webapp/sv/goeteborg/): vädret, höjdpunkter, innehållsblock och sevärdheter.
+3. [Liseberg](https://cms-foxtrot.github.io/umbraco-webapp/sv/goeteborg/liseberg/): en sevärdhet med tips och länk tillbaka till staden.
+4. [Sök efter "norrsken"](https://cms-foxtrot.github.io/umbraco-webapp/sv/search/): ger Svenska Lappland och Abisko.
+5. [Kontaktformuläret](https://cms-foxtrot.github.io/umbraco-webapp/sv/contact/): så ser det ut. På servern valideras och sparas meddelandet med EF Core.
 6. **EN | SV** i menyn byter till samma sida på det andra språket.
+
+### Skärmbilder
+
+| Startsida | Stadssida med väder |
+|---|---|
+| ![Startsidan](docs/screenshots/01-startsida.jpg) | ![Göteborg](docs/screenshots/02-goteborg.jpg) |
+| **Sevärdhet** | **Sökning** |
+| ![Liseberg](docs/screenshots/03-sevardhet.jpg) | ![Sökning på norrsken](docs/screenshots/04-sok.jpg) |
+
+Skärmbilderna togs från den publicerade sajten på Azure i november 2026.
 
 ### Var finns vad i koden?
 
@@ -37,8 +47,9 @@ Sajten ligger på Azures gratisnivå och vilar när ingen besöker den, så **f�
 | Prestanda och tillgänglighet, testrapport | [`docs/performance-accessibility.md`](docs/performance-accessibility.md) | FOX-27 |
 | Git-regler | [`CONTRIBUTING.md`](CONTRIBUTING.md) | FOX-23 |
 | Publicering på Azure | [Published on Azure](#published-on-azure) | FOX-28 |
+| Statisk demo | branchen [`gh-pages`](https://github.com/cms-foxtrot/umbraco-webapp/tree/gh-pages) | – |
 
-Mer om gruppen finns under [Team](#team), om uppbyggnaden under [Architecture](#architecture) och om hur man startar projektet lokalt under [Local setup](#local-setup). Databasen och innehållet ligger inte i Git, så en ny lokal installation börjar utan sidor. Det färdiga innehållet syns på webbplatsen ovan. Tillgång till Umbraco Backoffice eller Jira ordnar vi gärna vid behov.
+Mer om gruppen finns under [Team](#team), om uppbyggnaden under [Architecture](#architecture) och om hur man startar projektet lokalt under [Local setup](#local-setup). Databasen och innehållet ligger inte i Git, så en ny lokal installation börjar utan sidor.
 
 ## Features
 
@@ -63,7 +74,7 @@ Mer om gruppen finns under [Team](#team), om uppbyggnaden under [Architecture](#
 | Frontend | Razor views, HTML, CSS, JavaScript, Lit (Backoffice editor) |
 | Database | SQLite, Entity Framework Core (contact messages) |
 | External API | [Open-Meteo](https://open-meteo.com/) weather and geocoding (free, no API key) |
-| Hosting | Azure App Service, free tier (F1) |
+| Hosting | Azure App Service, free tier (F1), during the course · static demo on GitHub Pages |
 | Tests | xUnit, Node test runner |
 | Tools | Visual Studio 2026, Git, GitHub, Jira |
 
@@ -294,7 +305,7 @@ Text properties vary by culture (English and Swedish). Images and the city coord
 
 ## Published on Azure
 
-The site runs at https://explore-sweden-foxtrot.azurewebsites.net on an **Azure for Students** subscription (FOX-28).
+During the course the site ran on Azure App Service with an **Azure for Students** subscription (FOX-28). The Azure resources were removed after the exam, so nothing keeps running or costs money. The [demo](#demo) is now a static copy on GitHub Pages. This is how the Azure version was set up:
 
 | Resource | Value |
 |---|---|
@@ -311,7 +322,7 @@ dotnet publish umbraco-webapp/umbraco-webapp.csproj -c Release -r win-x86 --self
 
 The output is uploaded with zip deploy. The connection string and the site URL are app settings in Azure, not in Git. The database and media are copied separately, and **a new deploy must not overwrite the database on Azure**.
 
-Limits of the free tier: 60 CPU minutes per day, the site goes to sleep without visitors (slow first page), and the weather job only runs while the site is awake. SQLite works for this course project, but a real production site should use a database server such as Azure SQL.
+Limits we saw on the free tier: 60 CPU minutes per day, the site goes to sleep without visitors (slow first page), and the weather job only runs while the site is awake. SQLite works for this course project, but a real production site should use a database server such as Azure SQL.
 
 ## Working with Git
 
